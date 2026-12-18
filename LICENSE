@@ -1,23 +1,3 @@
-Scope of this LICENSE file
-==========================
-
-This repository contains only third-party corresponding source for the
-FFmpeg/FFprobe binaries bundled with Offline Shorts Batch Factory, plus
-notices, checksums, and build information for that third-party source.
-It does not contain or license the Offline Shorts Batch Factory application
-or any other CreatorOps Studio proprietary/Pro source code.
-
-The FFmpeg/FFprobe binaries and their corresponding source are licensed
-under the GNU General Public License, version 3 or (at your option) any
-later version (GPL-3.0-or-later). Individual third-party components in
-the corresponding-source bundle remain under their respective licenses;
-see THIRD-PARTY-NOTICES-v4.txt and the license files included with each
-component in the release bundle.
-
-The full text of the GNU General Public License, version 3, follows.
-
-==========================================================================
-
                     GNU GENERAL PUBLIC LICENSE
                        Version 3, 29 June 2007
 
