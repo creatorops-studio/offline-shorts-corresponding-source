@@ -1,0 +1,932 @@
+THIRD-PARTY NOTICES v4 (DRAFT 2026-12-18) - Offline Shorts Batch Factory
+==========================================================================
+
+DRAFT - NOT FOR SHIPPING AS-IS. Per-library inventory generated from
+v3-work/fetch-a/manifest-a.json, v3-work/manifest-v3.json and
+v3-work/fetch-b/manifest-b.json (see v4-work/generate-notices-v4.py).
+License names are best-known identifications; entries marked (?) and all
+Cargo crates (section 6) were NOT verified against the license text inside
+each archive in this draft and must be verified, with full copyright/license
+texts reproduced or included, before release. This is an engineering
+inventory, not legal advice.
+
+Bundle locations below refer to:
+  [v2]  offline-shorts-ffmpeg-corresponding-source-20261217.zip
+  [v3]  offline-shorts-ffmpeg-corresponding-source-v3-supplement-20261217.zip
+        (libraries/, transitive/, docs/, plus a copy of [v2] under v2/)
+  [v4]  proposed addition: runtime/gcc-16.2.0.tar.xz (+ .sig, SHA256SUMS),
+        currently staged in v4-work/runtime/ - not yet in any shipped zip.
+"NOT IN BUNDLE" = source archive missing; exact pin given for retrieval.
+
+1. FFmpeg / FFprobe (bundled binaries)
+---------------------------------------
+Files: resources/ffmpeg/ffmpeg.exe, resources/ffmpeg/ffprobe.exe
+Version: FFmpeg n9.1-54-gc04ebf51dc-20261217, commit
+  c04ebf51dcbb8beff62a6e8d2d7b309522a4bdf8 (release/9.1)
+Build: BtbN FFmpeg-Builds autobuild-2026-12-17-12-44,
+  ffmpeg-n9.1-54-gc04ebf51dc-win64-gpl-9.1.zip, FFmpeg-Builds commit
+  0b392d468c422feddf541738819e53fcc5a857c4. No --enable-nonfree.
+SHA-256 upstream asset: 2de2a51d93a7379c41c71b55397342415a4934b28599e8781797ede58ead6dd6
+SHA-256 ffmpeg.exe:     2fe2e532556cdcabb2dc5754eed3021ccee0e30cefbf26b94db13dfd8553cd53
+SHA-256 ffprobe.exe:    df48b6d5ada08dc3734cb3c66d5bc205783a8883ee3cf6e6b9c0f595c562bbed
+License: GPL-3.0-or-later (--enable-gpl --enable-version3). Full GPLv3 text:
+  section 8 of THIRD-PARTY-NOTICES-v2.txt and resources/ffmpeg/LICENSE.txt.
+  Exact embedded build configuration: see v2 notices / [v2] config/.
+Source: [v2] ffmpeg/FFmpeg-c04ebf51dcbb8beff62a6e8d2d7b309522a4bdf8.tar.gz;
+  build system [v2] ffmpeg-builds/FFmpeg-Builds-0b392d468c422feddf541738819e53fcc5a857c4.tar.gz
+  (scripts.d pins, patches/aom + patches/aribb24, sed edits in scripts,
+  variants/addins, images/base-win64 ct-ng-config + Dockerfile).
+
+2. Corresponding source - free download and written offer
+-----------------------------------------------------------
+The corresponding source is provided at no charge as downloadable bundles
+[v2] + [v3] + [v4 runtime] from the same download page as this product.
+[ GAP: no public no-fee URL is live yet - see customer-link-plan.md.
+  Do not ship until the URL exists and is printed here. ]
+If you cannot access that page, email senguyen72@gmail.com for a free
+electronic copy. Offer valid at least three years from receipt and while
+support is offered; physical medium at no more than reasonable cost.
+No purchase, account or license key required.
+Known incompleteness at draft date: 9 primary archives missing (section 3,
+marked NOT IN BUNDLE), crosstool-ng bundled patches / rustc version /
+rav1e cc crate unpinned (section 7). These must be closed or explicitly
+accepted before this offer is made to customers.
+
+3. Primary statically linked / header-only libraries (BtbN scripts.d pins)
+----------------------------------------------------------------------------
+Format: name | commit/version (upstream repo) | license | source in bundle
+
+- mingw-std-threads | c931bac289dd431f1dd30fc4a5d1a7be36668073 (https://github.com/meganz/mingw-std-threads.git) | MIT (?) | [v3] libraries/mingw-std-threads-c931bac289.tar.gz | license files: mingw-std-threads-c931bac289dd431f1dd30fc4a5d1a7be36668073/LICENSE
+- mingw | 41eb042358a52011b35350392130dcdc94a8ead8 (https://git.code.sf.net/p/mingw-w64/mingw-w64.git) | mingw-w64: ZPL-2.1/BSD-style + public-domain headers; winpthreads MIT/BSD-style (see COPYING files in archive) | [v3] libraries/mingw-41eb042358.tar.gz | license files: mingw-w64-41eb042358a52011b35350392130dcdc94a8ead8/AUTHORS, mingw-w64-41eb042358a52011b35350392130dcdc94a8ead8/COPYING, mingw-w64-41eb042358a52011b35350392130dcdc94a8ead8/COPYING.MinGW-w64-runtime, mingw-w64-41eb042358a52011b35350392130dcdc94a8ead8/COPYING.MinGW-w64-runtime/COPYING.MinGW-w64-runtime.txt, mingw-w64-41eb042358a52011b35350392130dcdc94a8ead8/COPYING.MinGW-w64, mingw-w64-41eb042358a52011b35350392130dcdc94a8ead8/COPYING.MinGW-w64/COPYING.MinGW-w64.txt
+- libiconv | baaba39736e3b498e1597bf0e5e899b1f753fb01 (https://git.savannah.gnu.org/git/libiconv.git) | LGPL-2.1-or-later (library) | NOT IN BUNDLE - archive missing, retrieve at pin below
+- gnulib | f9e4c24e9bf3f878a11505a8d06bec965f0fca02 (https://git.savannah.gnu.org/git/gnulib.git) | GPL/LGPL per imported module (see archive) | [v3] libraries/gnulib-f9e4c24e9b.tar.gz | license files: gnulib-f9e4c24e9bf3f878a11505a8d06bec965f0fca02/COPYING, gnulib-f9e4c24e9bf3f878a11505a8d06bec965f0fca02/doc/COPYING.LESSERv2, gnulib-f9e4c24e9bf3f878a11505a8d06bec965f0fca02/doc/COPYING.LESSERv3, gnulib-f9e4c24e9bf3f878a11505a8d06bec965f0fca02/doc/COPYINGv2, gnulib-f9e4c24e9bf3f878a11505a8d06bec965f0fca02/doc/COPYINGv3, gnulib-f9e4c24e9bf3f878a11505a8d06bec965f0fca02/doc/licenses-texi.texi
+- zlib | 99623ef7097352da7993ba614161fd6a311e046e (https://github.com/madler/zlib.git) | Zlib | [v3] libraries/zlib-99623ef709.tar.gz | license files: zlib-99623ef7097352da7993ba614161fd6a311e046e/LICENSE, zlib-99623ef7097352da7993ba614161fd6a311e046e/contrib/dotzlib/LICENSE_1_0.txt, zlib-99623ef7097352da7993ba614161fd6a311e046e/contrib/minizip/LICENSE.Info-Zip
+- fftw3 | a7b679c528330cf6258253d6dcf5ec90552e6c93 (https://github.com/FFTW/fftw3.git) | GPL-2.0-or-later | [v3] libraries/fftw3-a7b679c528.tar.gz | license files: fftw3-a7b679c528330cf6258253d6dcf5ec90552e6c93/AUTHORS, fftw3-a7b679c528330cf6258253d6dcf5ec90552e6c93/COPYING, fftw3-a7b679c528330cf6258253d6dcf5ec90552e6c93/doc/license.texi
+- fribidi | 15393e4937aa95bcf865d92143735746aeb654fa (https://github.com/fribidi/fribidi.git) | LGPL-2.1-or-later | [v3] libraries/fribidi-15393e4937.tar.gz | license files: fribidi-15393e4937aa95bcf865d92143735746aeb654fa/AUTHORS, fribidi-15393e4937aa95bcf865d92143735746aeb654fa/COPYING
+- gmp | f9095918ead819c0a2340232891b5acac24b8085 (https://github.com/BtbN/gmplib.git) | LGPL-3.0-or-later OR GPL-2.0-or-later | [v3] libraries/gmp-f9095918ea.tar.gz | license files: gmplib-f9095918ead819c0a2340232891b5acac24b8085/AUTHORS, gmplib-f9095918ead819c0a2340232891b5acac24b8085/COPYING.LESSERv3, gmplib-f9095918ead819c0a2340232891b5acac24b8085/COPYINGv2, gmplib-f9095918ead819c0a2340232891b5acac24b8085/COPYINGv3
+- libogg | 06a5e0262cdc28aa4ae6797627a783b5010440f0 (https://github.com/xiph/ogg.git) | BSD-3-Clause | [v3] libraries/libogg-06a5e0262c.tar.gz | license files: ogg-06a5e0262cdc28aa4ae6797627a783b5010440f0/AUTHORS, ogg-06a5e0262cdc28aa4ae6797627a783b5010440f0/COPYING
+- libpng | 5408ee7a2e56555cc4b0acc4051ae241fee38cf3 (https://github.com/glennrp/libpng.git) | libpng/PNG Reference Library license | [v3] libraries/libpng-5408ee7a2e.tar.gz | license files: libpng-5408ee7a2e56555cc4b0acc4051ae241fee38cf3/AUTHORS.md, libpng-5408ee7a2e56555cc4b0acc4051ae241fee38cf3/LICENSE.md, libpng-5408ee7a2e56555cc4b0acc4051ae241fee38cf3/LICENSES, libpng-5408ee7a2e56555cc4b0acc4051ae241fee38cf3/LICENSES/MIT-0.txt, libpng-5408ee7a2e56555cc4b0acc4051ae241fee38cf3/LICENSES/MIT.txt, libpng-5408ee7a2e56555cc4b0acc4051ae241fee38cf3/contrib/gregbook/COPYING
+- libxml2 | 21c8223ac091b81d5914c52eb20b1b063e29cb92 (https://github.com/GNOME/libxml2.git) | MIT | [v3] libraries/libxml2-21c8223ac0.tar.gz | license files: libxml2-21c8223ac091b81d5914c52eb20b1b063e29cb92/result/html-tokenizer/NOTICE, libxml2-21c8223ac091b81d5914c52eb20b1b063e29cb92/test/html-tokenizer/NOTICE
+- openssl | openssl-3.6.5 (https://github.com/openssl/openssl.git) | Apache-2.0 | [v3] libraries/openssl-openssl-3.6.5.tar.gz | license files: openssl-openssl-3.6.5/AUTHORS.md, openssl-openssl-3.6.5/LICENSE.txt, openssl-openssl-3.6.5/external/perl/Text-Template-1.56/LICENSE
+- xz | f54febc540607b3bdee0a0e6793355df2a7e9f61 (https://github.com/tukaani-project/xz.git) | liblzma LGPL-2.1-or-later / public-domain (0BSD) parts | [v3] libraries/xz-f54febc540.tar.gz | license files: xz-f54febc540607b3bdee0a0e6793355df2a7e9f61/AUTHORS, xz-f54febc540607b3bdee0a0e6793355df2a7e9f61/COPYING, xz-f54febc540607b3bdee0a0e6793355df2a7e9f61/COPYING.0BSD, xz-f54febc540607b3bdee0a0e6793355df2a7e9f61/COPYING.GPLv2, xz-f54febc540607b3bdee0a0e6793355df2a7e9f61/COPYING.GPLv3, xz-f54febc540607b3bdee0a0e6793355df2a7e9f61/COPYING.LGPLv2.1
+- brotli | 3dce8720b74194027c7b4cf42dee5bd159786df5 (https://github.com/google/brotli.git) | MIT | [v3] libraries/brotli-3dce8720b7.tar.gz | license files: brotli-3dce8720b74194027c7b4cf42dee5bd159786df5/LICENSE
+- freetype | dbb00e529e69a2be629a9ef98498e4f9b188aab1 (https://gitlab.freedesktop.org/freetype/freetype.git) | FTL OR GPL-2.0-or-later | [v3] libraries/freetype-dbb00e529e.tar.gz | license files: freetype-dbb00e529e69a2be629a9ef98498e4f9b188aab1/LICENSE.TXT
+- fontconfig | bb21be622280981392c0335fc22202fbba46d247 (https://gitlab.freedesktop.org/fontconfig/fontconfig.git) | MIT-style (fontconfig license) | [v3] libraries/fontconfig-bb21be6222.tar.gz | license files: fontconfig-bb21be622280981392c0335fc22202fbba46d247/AUTHORS, fontconfig-bb21be622280981392c0335fc22202fbba46d247/COPYING
+- harfbuzz | 8f1a4e0634a35182e5dd04401edcf57acf5eb12e (https://github.com/harfbuzz/harfbuzz.git) | MIT (old style) | [v3] libraries/harfbuzz-8f1a4e0634.tar.gz | license files: harfbuzz-8f1a4e0634a35182e5dd04401edcf57acf5eb12e/AUTHORS, harfbuzz-8f1a4e0634a35182e5dd04401edcf57acf5eb12e/COPYING, harfbuzz-8f1a4e0634a35182e5dd04401edcf57acf5eb12e/perf/texts/COPYING, harfbuzz-8f1a4e0634a35182e5dd04401edcf57acf5eb12e/src/ms-use/COPYING, harfbuzz-8f1a4e0634a35182e5dd04401edcf57acf5eb12e/test/COPYING, harfbuzz-8f1a4e0634a35182e5dd04401edcf57acf5eb12e/test/shape/data/aots/COPYING
+- lcms2 | ed288c301bd85eaabcb9e1ae0f73540c5f129e1e (https://github.com/mm2/Little-CMS.git) | MIT | [v3] libraries/lcms2-ed288c301b.tar.gz | license files: Little-CMS-ed288c301bd85eaabcb9e1ae0f73540c5f129e1e/AUTHORS, Little-CMS-ed288c301bd85eaabcb9e1ae0f73540c5f129e1e/LICENSE, Little-CMS-ed288c301bd85eaabcb9e1ae0f73540c5f129e1e/plugins/fast_float/COPYING.GPL3, Little-CMS-ed288c301bd85eaabcb9e1ae0f73540c5f129e1e/plugins/threaded/COPYING.GPL3, Little-CMS-ed288c301bd85eaabcb9e1ae0f73540c5f129e1e/utils/jpgicc/LICENSE_iccjpeg
+- libffi | de7afe7aa9e8ab7ac36429428a7222caae1e7988 (https://github.com/libffi/libffi.git) | MIT | [v3] libraries/libffi-de7afe7aa9.tar.gz | license files: libffi-de7afe7aa9e8ab7ac36429428a7222caae1e7988/LICENSE, libffi-de7afe7aa9e8ab7ac36429428a7222caae1e7988/LICENSE-BUILDTOOLS
+- libsamplerate | 0844c208f683527c08ea8a80acc13b398aa9c8bf (https://github.com/libsndfile/libsamplerate.git) | BSD-2-Clause | [v3] libraries/libsamplerate-0844c208f6.tar.gz | license files: libsamplerate-0844c208f683527c08ea8a80acc13b398aa9c8bf/AUTHORS, libsamplerate-0844c208f683527c08ea8a80acc13b398aa9c8bf/COPYING, libsamplerate-0844c208f683527c08ea8a80acc13b398aa9c8bf/docs/license.md
+- libudfread | b0bc6957e7e07d5f35391f210596d9eb71cffdd9 (https://code.videolan.org/videolan/libudfread.git) | LGPL-2.1-or-later | NOT IN BUNDLE - archive missing, retrieve at pin below
+- libunibreak | ff24f284a567a006c183b3507b6c650d6ec68b94 (https://github.com/adah1972/libunibreak.git) | Zlib | [v3] libraries/libunibreak-ff24f284a5.tar.gz | license files: libunibreak-ff24f284a567a006c183b3507b6c650d6ec68b94/AUTHORS, libunibreak-ff24f284a567a006c183b3507b6c650d6ec68b94/LICENCE
+- libvorbis | 1b75110b5a2754ba1931d82dd83cb822b266a21d (https://github.com/xiph/vorbis.git) | BSD-3-Clause | [v3] libraries/libvorbis-1b75110b5a.tar.gz | license files: vorbis-1b75110b5a2754ba1931d82dd83cb822b266a21d/AUTHORS, vorbis-1b75110b5a2754ba1931d82dd83cb822b266a21d/COPYING
+- opencl | 82f60316cc142e7b21dc1d8983b26de18858fbd9 (https://github.com/KhronosGroup/OpenCL-Headers.git) | Apache-2.0 (headers) | [v3] libraries/opencl-82f60316cc.tar.gz | license files: OpenCL-Headers-82f60316cc142e7b21dc1d8983b26de18858fbd9/LICENSE
+- opencl-icd-loader | d0be526adb156de7f701024acc811182c984d4c5 (https://github.com/KhronosGroup/OpenCL-ICD-Loader.git) | Apache-2.0 | [v3] libraries/opencl-icd-loader-d0be526adb.tar.gz | license files: OpenCL-ICD-Loader-d0be526adb156de7f701024acc811182c984d4c5/LICENSE
+- pcre2 | 49d26bca00694ae940adde6d8bd056d8bfc168fa (https://github.com/PCRE2Project/pcre2.git) | BSD-3-Clause with PCRE2 exception (?) | [v3] libraries/pcre2-49d26bca00.tar.gz | license files: pcre2-49d26bca00694ae940adde6d8bd056d8bfc168fa/AUTHORS.md, pcre2-49d26bca00694ae940adde6d8bd056d8bfc168fa/LICENCE.md, pcre2-49d26bca00694ae940adde6d8bd056d8bfc168fa/cmake/COPYING-CMAKE-SCRIPTS
+- pixman | b88b92e512a33a222e08352e87ff90a57d33c7b5 (https://gitlab.freedesktop.org/pixman/pixman.git) | MIT | NOT IN BUNDLE - archive missing, retrieve at pin below
+- vmaf | cf677baaa039723876fff8c2677164f25102e684 (https://github.com/Netflix/vmaf.git) | BSD-2-Clause-Patent | [v3] libraries/vmaf-cf677baaa0.tar.gz | license files: vmaf-cf677baaa039723876fff8c2677164f25102e684/LICENSE
+- xxhash | 2ec67caeb18ec15ae60c0853174331089acddfc0 (https://github.com/Cyan4973/xxHash.git) | BSD-2-Clause (library) | [v3] libraries/xxhash-2ec67caeb1.tar.gz | license files: xxHash-2ec67caeb18ec15ae60c0853174331089acddfc0/LICENSE, xxHash-2ec67caeb18ec15ae60c0853174331089acddfc0/cli/COPYING, xxHash-2ec67caeb18ec15ae60c0853174331089acddfc0/tests/bench/LICENSE, xxHash-2ec67caeb18ec15ae60c0853174331089acddfc0/tests/collisions/LICENSE
+- zstd | de6359d7ea2949afa1407ed2fc2423777ebf1e23 (https://github.com/facebook/zstd.git) | BSD-3-Clause OR GPL-2.0-or-later | [v3] libraries/zstd-de6359d7ea.tar.gz | license files: zstd-de6359d7ea2949afa1407ed2fc2423777ebf1e23/COPYING, zstd-de6359d7ea2949afa1407ed2fc2423777ebf1e23/LICENSE
+- vulkan-headers | v1.4.368 (https://github.com/KhronosGroup/Vulkan-Headers.git) | Apache-2.0 OR MIT | [v3] libraries/vulkan-headers-v1.4.368.tar.gz | license files: Vulkan-Headers-1.4.368/LICENSE.md, Vulkan-Headers-1.4.368/LICENSES, Vulkan-Headers-1.4.368/LICENSES/Apache-2.0.txt, Vulkan-Headers-1.4.368/LICENSES/MIT.txt
+- vulkan-loader | 65b3936528cd92eb4ea3de485d03f858a3850484 (https://github.com/BtbN/Vulkan-Shim-Loader.git) | Apache-2.0 (Vulkan-Shim-Loader) | [v3] libraries/vulkan-loader-65b3936528.tar.gz | license files: Vulkan-Shim-Loader-65b3936528cd92eb4ea3de485d03f858a3850484/LICENSE
+- shaderc | 05814952134d09f8b54ae925afe578fc341cf6c1 (https://github.com/google/shaderc.git) | Apache-2.0 | [v3] libraries/shaderc-0581495213.tar.gz | license files: shaderc-05814952134d09f8b54ae925afe578fc341cf6c1/AUTHORS, shaderc-05814952134d09f8b54ae925afe578fc341cf6c1/LICENSE, shaderc-05814952134d09f8b54ae925afe578fc341cf6c1/kokoro/license-check, shaderc-05814952134d09f8b54ae925afe578fc341cf6c1/kokoro/license-check/build.sh, shaderc-05814952134d09f8b54ae925afe578fc341cf6c1/kokoro/license-check/continuous.cfg, shaderc-05814952134d09f8b54ae925afe578fc341cf6c1/kokoro/license-check/presubmit.cfg
+- spirv-cross | 57e4efcc84112abcd426dc5ec248b5339bee04f2 (https://github.com/KhronosGroup/SPIRV-Cross.git) | Apache-2.0 | [v3] libraries/spirv-cross-57e4efcc84.tar.gz | license files: SPIRV-Cross-57e4efcc84112abcd426dc5ec248b5339bee04f2/LICENSE, SPIRV-Cross-57e4efcc84112abcd426dc5ec248b5339bee04f2/LICENSES, SPIRV-Cross-57e4efcc84112abcd426dc5ec248b5339bee04f2/LICENSES/Apache-2.0.txt, SPIRV-Cross-57e4efcc84112abcd426dc5ec248b5339bee04f2/LICENSES/CC-BY-4.0.txt, SPIRV-Cross-57e4efcc84112abcd426dc5ec248b5339bee04f2/LICENSES/LicenseRef-KhronosFreeUse.txt, SPIRV-Cross-57e4efcc84112abcd426dc5ec248b5339bee04f2/LICENSES/MIT.txt
+- spirv-headers | 5c6004e758e0c80185ef2cee93ae5c10fa342a5b (https://github.com/KhronosGroup/SPIRV-Headers.git) | MIT | [v3] libraries/spirv-headers-5c6004e758.tar.gz | license files: SPIRV-Headers-5c6004e758e0c80185ef2cee93ae5c10fa342a5b/LICENSE, SPIRV-Headers-5c6004e758e0c80185ef2cee93ae5c10fa342a5b/LICENSES, SPIRV-Headers-5c6004e758e0c80185ef2cee93ae5c10fa342a5b/LICENSES/CC-BY-4.0.txt, SPIRV-Headers-5c6004e758e0c80185ef2cee93ae5c10fa342a5b/LICENSES/MIT.txt
+- amf | 57ee0cfb0e1a08d9041f77435653794c1b012be0 (https://github.com/GPUOpen-LibrariesAndSDKs/AMF.git) | MIT (headers only) | [v3] libraries/amf-headers-57ee0cfb0e.tar.gz (headers only; Thirdparty/ removed by build script)
+- aom | aac27b8f291ed449fac576bcce0ad0ca189be851 (https://aomedia.googlesource.com/aom) | BSD-2-Clause-Patent | [v3] libraries/aom-aac27b8f29.tar.gz | license files: AUTHORS, LICENSE, third_party/fastfeat/LICENSE, third_party/googletest/src/LICENSE, third_party/highway/LICENSE-BSD3, third_party/libwebm/AUTHORS.TXT
+- avisynth | 5da089a5889a69ebacc25139c7718b4ab12f3cfb (https://github.com/AviSynth/AviSynthPlus.git) | GPL-2.0-or-later (?) | [v3] libraries/avisynth-5da089a588.tar.gz | license files: AviSynthPlus-5da089a5889a69ebacc25139c7718b4ab12f3cfb/distrib/Examples/Authors.avs, AviSynthPlus-5da089a5889a69ebacc25139c7718b4ab12f3cfb/distrib/docs/english/source/avisynthdoc/license.rst
+- chromaprint | 3b38c100022bdfb49be7797c4828a476f1621d55 (https://github.com/acoustid/chromaprint.git) | LGPL-2.1-or-later | [v3] libraries/chromaprint-3b38c10002.tar.gz | license files: chromaprint-3b38c100022bdfb49be7797c4828a476f1621d55/LICENSE.md, chromaprint-3b38c100022bdfb49be7797c4828a476f1621d55/src/3rdparty/googletest/LICENSE, chromaprint-3b38c100022bdfb49be7797c4828a476f1621d55/src/3rdparty/kissfft/COPYING, chromaprint-3b38c100022bdfb49be7797c4828a476f1621d55/src/3rdparty/kissfft/LICENSES, chromaprint-3b38c100022bdfb49be7797c4828a476f1621d55/src/3rdparty/kissfft/LICENSES/BSD-3-Clause, chromaprint-3b38c100022bdfb49be7797c4828a476f1621d55/src/3rdparty/kissfft/LICENSES/Unlicense
+- dav1d | 6c7bee685677fd997a431302be4fea8ea4017606 (https://code.videolan.org/videolan/dav1d.git) | BSD-2-Clause | [v3] libraries/dav1d-6c7bee6856.tar.gz | license files: dav1d-6c7bee685677fd997a431302be4fea8ea4017606/COPYING
+- davs2 | b41cf117452e2d73d827f02d3e30aa20f1c721ac (https://github.com/pkuvcl/davs2.git) | GPL (version ? - see COPYING) | [v3] libraries/davs2-b41cf11745.tar.gz | license files: davs2-b41cf117452e2d73d827f02d3e30aa20f1c721ac/COPYING
+- libdvdcss | 811ce97a1d4d1c9d936f4b2707f533a9ef768251 (https://code.videolan.org/videolan/libdvdcss.git) | GPL-2.0-or-later | [v2] gpl-libraries/ (also [v3] v2/gpl-libraries/)
+- libdvdread | 0f30df53125b564ef45903714403ce0a1e6c5e9e (https://code.videolan.org/videolan/libdvdread.git) | GPL-2.0-or-later | [v2] gpl-libraries/ (also [v3] v2/gpl-libraries/)
+- libdvdnav | 8147ccd35e5aae4afdd21171cf7b6b4d8f179d28 (https://code.videolan.org/videolan/libdvdnav.git) | GPL-2.0-or-later | [v2] gpl-libraries/ (also [v3] v2/gpl-libraries/)
+- ffnvcodec | f2053071ea93137255b6dcf42e9b4c9e0965a44e (https://github.com/FFmpeg/nv-codec-headers.git) | MIT (headers) | [v3] libraries/ffnvcodec-f2053071ea.tar.gz
+- frei0r | f09dad3aeb8160244febac49589e47a1513549d4 (https://github.com/dyne/frei0r.git) | GPL-2.0-or-later | [v3] libraries/frei0r-f09dad3aeb.tar.gz | license files: frei0r-f09dad3aeb8160244febac49589e47a1513549d4/AUTHORS.md, frei0r-f09dad3aeb8160244febac49589e47a1513549d4/COPYING
+- gme | 8238afd9503a59ffcec0e2685584d5ce819ad7c6 (https://github.com/libgme/game-music-emu.git) | LGPL-2.1-or-later | [v3] libraries/gme-8238afd950.tar.gz | license files: game-music-emu-8238afd9503a59ffcec0e2685584d5ce819ad7c6/gme/ext/LICENSE, game-music-emu-8238afd9503a59ffcec0e2685584d5ce819ad7c6/license.gpl2.txt, game-music-emu-8238afd9503a59ffcec0e2685584d5ce819ad7c6/license.txt
+- kvazaar | 96aa3ed05a9a86b422d307b8618c91d12919bc73 (https://github.com/ultravideo/kvazaar.git) | BSD-3-Clause | [v3] libraries/kvazaar-96aa3ed05a.tar.gz | license files: kvazaar-96aa3ed05a9a86b422d307b8618c91d12919bc73/LICENSE, kvazaar-96aa3ed05a9a86b422d307b8618c91d12919bc73/LICENSE.EXT.greatest, kvazaar-96aa3ed05a9a86b422d307b8618c91d12919bc73/src/threadwrapper/LICENSE
+- lcevcdec | e295d8438ba554bc541fb269baa9cbd567b626a8 (https://github.com/v-novaltd/LCEVCdec.git) | BSD-3-Clause (?) | [v3] libraries/lcevcdec-e295d8438b.tar.gz | license files: LCEVCdec-e295d8438ba554bc541fb269baa9cbd567b626a8/COPYING, LCEVCdec-e295d8438ba554bc541fb269baa9cbd567b626a8/LICENSE.md, LCEVCdec-e295d8438ba554bc541fb269baa9cbd567b626a8/licenses, LCEVCdec-e295d8438ba554bc541fb269baa9cbd567b626a8/licenses/FFmpeg, LCEVCdec-e295d8438ba554bc541fb269baa9cbd567b626a8/licenses/FFmpeg/LICENSE.md, LCEVCdec-e295d8438ba554bc541fb269baa9cbd567b626a8/licenses/conan-center-index
+- libaribb24 | 5e9be272f96e00f15a2f3c5f8ba7e124862aec38 (https://github.com/nkoriyama/aribb24.git) | LGPL (version ? - see COPYING; build script gates on 1.0.4 relicense) | [v3] libraries/libaribb24-5e9be272f9.tar.gz | license files: aribb24-5e9be272f96e00f15a2f3c5f8ba7e124862aec38/COPYING
+- libaribcaption | d59c9d6403645dd7e8098b02b887a6723b15259b (https://github.com/xqq/libaribcaption.git) | MIT | [v3] libraries/libaribcaption-d59c9d6403.tar.gz | license files: libaribcaption-d59c9d6403645dd7e8098b02b887a6723b15259b/LICENSE
+- libass | 21b5a54fceff49c126c201d4b51c6445287a5072 (https://github.com/libass/libass.git) | ISC | [v3] libraries/libass-21b5a54fce.tar.gz | license files: libass-21b5a54fceff49c126c201d4b51c6445287a5072/COPYING
+- libbluray | 4613535451af402c6d72665e8cd88be1b29c9158 (https://code.videolan.org/videolan/libbluray.git) | LGPL-2.1-or-later | NOT IN BUNDLE - archive missing, retrieve at pin below
+- libpsl | 88331dae18f1824ab033f7e77880cf65814fc21a (https://github.com/rockdaboot/libpsl.git) | MIT | [v3] libraries/libpsl-88331dae18.tar.gz | license files: libpsl-88331dae18f1824ab033f7e77880cf65814fc21a/AUTHORS, libpsl-88331dae18f1824ab033f7e77880cf65814fc21a/COPYING, libpsl-88331dae18f1824ab033f7e77880cf65814fc21a/LICENSE, libpsl-88331dae18f1824ab033f7e77880cf65814fc21a/src/LICENSE.chromium
+- publicsuffix-list | ee4f2faaca9387a7cf3d433e68484b82c9542543 (https://github.com/publicsuffix/list.git) | MPL-2.0 (data) | [v3] libraries/publicsuffix-list-ee4f2faaca.tar.gz | license files: list-ee4f2faaca9387a7cf3d433e68484b82c9542543/LICENSE
+- nghttp2 | c785bf23f9d77966085ae1b32717f3e8c8d12090 (https://github.com/nghttp2/nghttp2.git) | MIT | [v3] libraries/nghttp2-c785bf23f9.tar.gz | license files: nghttp2-c785bf23f9d77966085ae1b32717f3e8c8d12090/AUTHORS, nghttp2-c785bf23f9d77966085ae1b32717f3e8c8d12090/COPYING, nghttp2-c785bf23f9d77966085ae1b32717f3e8c8d12090/doc/_exts/rubydomain/LICENSE.rubydomain, nghttp2-c785bf23f9d77966085ae1b32717f3e8c8d12090/third-party/llhttp/LICENSE
+- nghttp3 | e06a63ac6a0267149b480cd7fe04c8ea9a366d9e (https://github.com/ngtcp2/nghttp3.git) | MIT | [v3] libraries/nghttp3-e06a63ac6a.tar.gz | license files: nghttp3-e06a63ac6a0267149b480cd7fe04c8ea9a366d9e/AUTHORS, nghttp3-e06a63ac6a0267149b480cd7fe04c8ea9a366d9e/COPYING
+- ngtcp2 | 9595a0dda7990b95cc2ff728d2524d7db0a8b7f3 (https://github.com/ngtcp2/ngtcp2.git) | MIT | [v3] libraries/ngtcp2-9595a0dda7.tar.gz | license files: ngtcp2-9595a0dda7990b95cc2ff728d2524d7db0a8b7f3/AUTHORS, ngtcp2-9595a0dda7990b95cc2ff728d2524d7db0a8b7f3/COPYING, ngtcp2-9595a0dda7990b95cc2ff728d2524d7db0a8b7f3/third-party/http-parser/AUTHORS, ngtcp2-9595a0dda7990b95cc2ff728d2524d7db0a8b7f3/third-party/http-parser/LICENSE-MIT
+- libcurl | d999cc6c6bb1f73ca60593355e522f97240317ad (https://github.com/curl/curl.git) | curl license (MIT-style) | [v3] libraries/libcurl-d999cc6c6b.tar.gz | license files: curl-d999cc6c6bb1f73ca60593355e522f97240317ad/COPYING, curl-d999cc6c6bb1f73ca60593355e522f97240317ad/LICENSES, curl-d999cc6c6bb1f73ca60593355e522f97240317ad/LICENSES/BSD-4-Clause-UC.txt, curl-d999cc6c6bb1f73ca60593355e522f97240317ad/LICENSES/ISC.txt, curl-d999cc6c6bb1f73ca60593355e522f97240317ad/LICENSES/curl.txt
+- libjxl | a14f4e0ff32c07cbd19eae144c850e8bbfee2261 (https://github.com/libjxl/libjxl.git) | BSD-3-Clause | [v3] libraries/libjxl-a14f4e0ff3.tar.gz | license files: libjxl-a14f4e0ff32c07cbd19eae144c850e8bbfee2261/AUTHORS, libjxl-a14f4e0ff32c07cbd19eae144c850e8bbfee2261/LICENSE, libjxl-a14f4e0ff32c07cbd19eae144c850e8bbfee2261/lib/extras/LICENSE.apngdis, libjxl-a14f4e0ff32c07cbd19eae144c850e8bbfee2261/third_party/HEVCSoftware/cfg/LICENSE
+- libmp3lame | 7153 (https://svn.code.sf.net/p/lame/svn/trunk/lame) | LGPL-2.0-or-later | NOT IN BUNDLE - archive missing, retrieve at pin below
+- libopus | f1afc4222aff7c5456d27581ec618ae64158fbe1 (https://github.com/xiph/opus.git) | BSD-3-Clause | [v3] libraries/libopus-f1afc4222a.tar.gz | license files: opus-f1afc4222aff7c5456d27581ec618ae64158fbe1/AUTHORS, opus-f1afc4222aff7c5456d27581ec618ae64158fbe1/COPYING, opus-f1afc4222aff7c5456d27581ec618ae64158fbe1/LICENSE_PLEASE_READ.txt
+- libplacebo | e608e5b799b6515af2689fddbbed66ffae7b724c (https://code.videolan.org/videolan/libplacebo.git) | LGPL-2.1-or-later | [v3] libraries/libplacebo-e608e5b799.tar.gz | license files: libplacebo-e608e5b799b6515af2689fddbbed66ffae7b724c/LICENSE, libplacebo-e608e5b799b6515af2689fddbbed66ffae7b724c/demos/LICENSE
+- mbedtls | v4.3.0 (https://github.com/ARMmbed/mbedtls.git) | Apache-2.0 OR GPL-2.0-or-later | [v3] libraries/mbedtls-v4.3.0.tar.gz | license files: mbedtls-4.3.0/LICENSE
+- librist | a911bee8904d88beb1ccd3349ff9a3de1cadc1a6 (https://code.videolan.org/rist/librist.git) | BSD-2-Clause | NOT IN BUNDLE - archive missing, retrieve at pin below
+- glib | 5cf924587ed152260d85c6ca8733546bcad5ee42 (https://github.com/GNOME/glib.git) | LGPL-2.1-or-later | [v3] libraries/glib-5cf924587e.tar.gz | license files: glib-5cf924587ed152260d85c6ca8733546bcad5ee42/COPYING, glib-5cf924587ed152260d85c6ca8733546bcad5ee42/LICENSES, glib-5cf924587ed152260d85c6ca8733546bcad5ee42/LICENSES/AFL-2.0.txt, glib-5cf924587ed152260d85c6ca8733546bcad5ee42/LICENSES/Apache-2.0.txt, glib-5cf924587ed152260d85c6ca8733546bcad5ee42/LICENSES/CC-BY-SA-3.0.txt, glib-5cf924587ed152260d85c6ca8733546bcad5ee42/LICENSES/CC0-1.0.txt
+- cairo | 07adef44b00a9765e9bdb92c4e6f3772debc83c2 (https://gitlab.freedesktop.org/cairo/cairo.git) | LGPL-2.1-or-later OR MPL-1.1 | NOT IN BUNDLE - archive missing, retrieve at pin below
+- pango | 6bd640fdbdfe4d751cc17e0fff25caa6a372d303 (https://github.com/GNOME/pango.git) | LGPL-2.0-or-later | [v3] libraries/pango-6bd640fdbd.tar.gz | license files: pango-6bd640fdbdfe4d751cc17e0fff25caa6a372d303/COPYING
+- librsvg | a6ab2529560de5e17551a9ca3ed9e8a9b9bc9a2e (https://github.com/GNOME/librsvg.git) | LGPL-2.1-or-later | [v3] libraries/librsvg-a6ab252956.tar.gz | license files: librsvg-a6ab2529560de5e17551a9ca3ed9e8a9b9bc9a2e/AUTHORS, librsvg-a6ab2529560de5e17551a9ca3ed9e8a9b9bc9a2e/COPYING.LIB, librsvg-a6ab2529560de5e17551a9ca3ed9e8a9b9bc9a2e/gdk-pixbuf-loader/COPYING.LIB, librsvg-a6ab2529560de5e17551a9ca3ed9e8a9b9bc9a2e/librsvg-c/COPYING.LIB, librsvg-a6ab2529560de5e17551a9ca3ed9e8a9b9bc9a2e/librsvg-rebind/LICENSE, librsvg-a6ab2529560de5e17551a9ca3ed9e8a9b9bc9a2e/librsvg-rebind/librsvg-rebind/LICENSE
+- libssh | 5138d46fd3b844d525b05938bf55a6d0d924c8d2 (https://gitlab.com/libssh/libssh-mirror.git) | LGPL-2.1-or-later | NOT IN BUNDLE - archive missing, retrieve at pin below
+- libtheora | 28fd5ec77f0ad0e07a371cef1047828116f6bd8a (https://github.com/xiph/theora.git) | BSD-3-Clause | [v3] libraries/libtheora-28fd5ec77f.tar.gz | license files: theora-28fd5ec77f0ad0e07a371cef1047828116f6bd8a/AUTHORS, theora-28fd5ec77f0ad0e07a371cef1047828116f6bd8a/COPYING, theora-28fd5ec77f0ad0e07a371cef1047828116f6bd8a/LICENSE
+- libvpx | 7e000a41a7727d5b9477dbbe5727431560d6a16c (https://chromium.googlesource.com/webm/libvpx) | BSD-3-Clause | [v3] libraries/libvpx-7e000a41a7.tar.gz | license files: AUTHORS, LICENSE, third_party/googletest/src/LICENSE, third_party/libwebm/AUTHORS.TXT, third_party/libwebm/LICENSE.TXT, third_party/libyuv/LICENSE
+- libwebp | 67b8354c37d21f36d6d5cdd027ca0bcf94d3243d (https://chromium.googlesource.com/webm/libwebp) | BSD-3-Clause | [v3] libraries/libwebp-67b8354c37.tar.gz | license files: AUTHORS, COPYING
+- libzmq | 46493370217ac135246617fa2f6ac819d8b61bfc (https://github.com/zeromq/libzmq.git) | MPL-2.0 | [v3] libraries/libzmq-4649337021.tar.gz | license files: libzmq-46493370217ac135246617fa2f6ac819d8b61bfc/AUTHORS, libzmq-46493370217ac135246617fa2f6ac819d8b61bfc/LICENSE, libzmq-46493370217ac135246617fa2f6ac819d8b61bfc/external/sha1/license.txt, libzmq-46493370217ac135246617fa2f6ac819d8b61bfc/external/unity/license.txt, libzmq-46493370217ac135246617fa2f6ac819d8b61bfc/external/wepoll/license.txt
+- lv2 | 3c57dae600a5ad8d05acd53ee3490f7d91cb7be6 (https://github.com/lv2/lv2.git) | ISC (headers) | [v3] libraries/lv2-3c57dae600.tar.gz | license files: lv2-3c57dae600a5ad8d05acd53ee3490f7d91cb7be6/COPYING, lv2-3c57dae600a5ad8d05acd53ee3490f7d91cb7be6/LICENSES, lv2-3c57dae600a5ad8d05acd53ee3490f7d91cb7be6/LICENSES/0BSD.txt, lv2-3c57dae600a5ad8d05acd53ee3490f7d91cb7be6/LICENSES/Apache-2.0.txt, lv2-3c57dae600a5ad8d05acd53ee3490f7d91cb7be6/LICENSES/CC-BY-1.0.txt, lv2-3c57dae600a5ad8d05acd53ee3490f7d91cb7be6/LICENSES/CC-BY-4.0.txt
+- serd | b621b0bc790d1e8102d3138ead16b974ddda8432 (https://github.com/drobilla/serd.git) | ISC | [v3] libraries/serd-b621b0bc79.tar.gz | license files: serd-b621b0bc790d1e8102d3138ead16b974ddda8432/AUTHORS, serd-b621b0bc790d1e8102d3138ead16b974ddda8432/COPYING, serd-b621b0bc790d1e8102d3138ead16b974ddda8432/LICENSES, serd-b621b0bc790d1e8102d3138ead16b974ddda8432/LICENSES/0BSD.txt, serd-b621b0bc790d1e8102d3138ead16b974ddda8432/LICENSES/BSD-3-Clause.txt, serd-b621b0bc790d1e8102d3138ead16b974ddda8432/LICENSES/ISC.txt
+- zix | 17d632393f5addb6fa24dda2927b96515407cca7 (https://github.com/drobilla/zix.git) | ISC | [v3] libraries/zix-17d632393f.tar.gz | license files: zix-17d632393f5addb6fa24dda2927b96515407cca7/COPYING, zix-17d632393f5addb6fa24dda2927b96515407cca7/LICENSES, zix-17d632393f5addb6fa24dda2927b96515407cca7/LICENSES/0BSD.txt, zix-17d632393f5addb6fa24dda2927b96515407cca7/LICENSES/ISC.txt
+- sord | 4b5232bb91e7f2f1b84df384494d073fabbcd312 (https://github.com/drobilla/sord.git) | ISC | [v3] libraries/sord-4b5232bb91.tar.gz | license files: sord-4b5232bb91e7f2f1b84df384494d073fabbcd312/AUTHORS, sord-4b5232bb91e7f2f1b84df384494d073fabbcd312/COPYING, sord-4b5232bb91e7f2f1b84df384494d073fabbcd312/LICENSES, sord-4b5232bb91e7f2f1b84df384494d073fabbcd312/LICENSES/0BSD.txt, sord-4b5232bb91e7f2f1b84df384494d073fabbcd312/LICENSES/BSD-3-Clause.txt, sord-4b5232bb91e7f2f1b84df384494d073fabbcd312/LICENSES/ISC.txt
+- sratom | 9e8ee84eed502e6030ce8bb49694fd28542b08fc (https://github.com/lv2/sratom.git) | ISC | [v3] libraries/sratom-9e8ee84eed.tar.gz | license files: sratom-9e8ee84eed502e6030ce8bb49694fd28542b08fc/COPYING, sratom-9e8ee84eed502e6030ce8bb49694fd28542b08fc/LICENSES, sratom-9e8ee84eed502e6030ce8bb49694fd28542b08fc/LICENSES/0BSD.txt, sratom-9e8ee84eed502e6030ce8bb49694fd28542b08fc/LICENSES/ISC.txt
+- lilv | 4b8f30055fa5cb4134a2eb45fc1555bc04289314 (https://github.com/lv2/lilv.git) | ISC | [v3] libraries/lilv-4b8f30055f.tar.gz | license files: lilv-4b8f30055fa5cb4134a2eb45fc1555bc04289314/AUTHORS, lilv-4b8f30055fa5cb4134a2eb45fc1555bc04289314/COPYING, lilv-4b8f30055fa5cb4134a2eb45fc1555bc04289314/LICENSES, lilv-4b8f30055fa5cb4134a2eb45fc1555bc04289314/LICENSES/0BSD.txt, lilv-4b8f30055fa5cb4134a2eb45fc1555bc04289314/LICENSES/ISC.txt
+- onevpl | 412c5cffe3022d5ebb8a955c3b30afe7bd2e3929 (https://github.com/intel/libvpl.git) | MIT | [v3] libraries/onevpl-412c5cffe3.tar.gz | license files: libvpl-412c5cffe3022d5ebb8a955c3b30afe7bd2e3929/LICENSE, libvpl-412c5cffe3022d5ebb8a955c3b30afe7bd2e3929/examples/api1x_core/legacy-decode/License.txt, libvpl-412c5cffe3022d5ebb8a955c3b30afe7bd2e3929/examples/api1x_core/legacy-encode/License.txt, libvpl-412c5cffe3022d5ebb8a955c3b30afe7bd2e3929/examples/api1x_core/legacy-vpp/License.txt, libvpl-412c5cffe3022d5ebb8a955c3b30afe7bd2e3929/examples/api2x/hello-decode/License.txt, libvpl-412c5cffe3022d5ebb8a955c3b30afe7bd2e3929/examples/api2x/hello-decvpp/License.txt
+- openal | 0609c8df5848040a13d67d790ac65ed95fad265f (https://github.com/kcat/openal-soft.git) | LGPL-2.0-or-later | [v3] libraries/openal-0609c8df58.tar.gz | license files: openal-soft-0609c8df5848040a13d67d790ac65ed95fad265f/COPYING, openal-soft-0609c8df5848040a13d67d790ac65ed95fad265f/LICENSE-pffft, openal-soft-0609c8df5848040a13d67d790ac65ed95fad265f/LICENSE.Apache-2.0.txt, openal-soft-0609c8df5848040a13d67d790ac65ed95fad265f/LICENSE.BSD-3-Clause.txt, openal-soft-0609c8df5848040a13d67d790ac65ed95fad265f/fmt-11.2.0/LICENSE, openal-soft-0609c8df5848040a13d67d790ac65ed95fad265f/gsl/LICENSE
+- openapv | 3f0291391dbb1fbc27229b2543aad4ce778b0d72 (https://github.com/AcademySoftwareFoundation/openapv.git) | BSD-3-Clause (?) | [v3] libraries/openapv-3f0291391d.tar.gz | license files: openapv-3f0291391dbb1fbc27229b2543aad4ce778b0d72/LICENSE
+- opencore-amr | 7dba8c32238418ce0b316a852b2224df586ca896 (https://git.code.sf.net/p/opencore-amr/code) | Apache-2.0 | NOT IN BUNDLE - archive missing, retrieve at pin below
+- openh264 | 1bca62311e447fd9c39fc93de2c4b96cd5ce971c (https://github.com/cisco/openh264.git) | BSD-2-Clause | [v3] libraries/openh264-1bca62311e.tar.gz | license files: openh264-1bca62311e447fd9c39fc93de2c4b96cd5ce971c/LICENSE
+- openjpeg | 8314119b067c0fc77834731168daaebd379fdb12 (https://github.com/uclouvain/openjpeg.git) | BSD-2-Clause | [v3] libraries/openjpeg-8314119b06.tar.gz | license files: openjpeg-8314119b067c0fc77834731168daaebd379fdb12/AUTHORS.md, openjpeg-8314119b067c0fc77834731168daaebd379fdb12/LICENSE, openjpeg-8314119b067c0fc77834731168daaebd379fdb12/src/bin/wx/OPJViewer/source/license.txt, openjpeg-8314119b067c0fc77834731168daaebd379fdb12/thirdparty/astyle/LICENSE.md, openjpeg-8314119b067c0fc77834731168daaebd379fdb12/thirdparty/liblcms2/COPYING, openjpeg-8314119b067c0fc77834731168daaebd379fdb12/thirdparty/libpng/LICENSE
+- openmpt | ad7ba02b3fd1212e65cca02c41476af4368491ce (https://github.com/OpenMPT/openmpt.git) | BSD-3-Clause | [v3] libraries/openmpt-ad7ba02b3f.tar.gz | license files: openmpt-ad7ba02b3fd1212e65cca02c41476af4368491ce/LICENSE, openmpt-ad7ba02b3fd1212e65cca02c41476af4368491ce/contrib/libmodplug-0.8.8.5/LICENSE, openmpt-ad7ba02b3fd1212e65cca02c41476af4368491ce/contrib/libmodplug-0.8.9.0/LICENSE, openmpt-ad7ba02b3fd1212e65cca02c41476af4368491ce/contrib/libmodplug-0.8.9.2/LICENSE, openmpt-ad7ba02b3fd1212e65cca02c41476af4368491ce/include/SignalsmithStretch/SignalsmithStretch/LICENSE.txt, openmpt-ad7ba02b3fd1212e65cca02c41476af4368491ce/include/SignalsmithStretch/signalsmith-linear/LICENSE.txt
+- rav1e | 31435de9d76fddd38f6dcc31d4014574cebb2092 (https://github.com/xiph/rav1e.git) | BSD-2-Clause-Patent | [v3] libraries/rav1e-31435de9d7.tar.gz | license files: rav1e-31435de9d76fddd38f6dcc31d4014574cebb2092/LICENSE, rav1e-31435de9d76fddd38f6dcc31d4014574cebb2092/ivf/LICENSE, rav1e-31435de9d76fddd38f6dcc31d4014574cebb2092/license_template.txt
+- rubberband | e4296ac80b1170018a110bc326fd0d45a0eb27d6 (https://github.com/breakfastquay/rubberband.git) | GPL-2.0-or-later (or commercial) | [v3] libraries/rubberband-e4296ac80b.tar.gz | license files: rubberband-e4296ac80b1170018a110bc326fd0d45a0eb27d6/COPYING, rubberband-e4296ac80b1170018a110bc326fd0d45a0eb27d6/src/ext/kissfft/COPYING, rubberband-e4296ac80b1170018a110bc326fd0d45a0eb27d6/src/ext/speex/COPYING
+- sdl | fe30456e94e89ef2cab50172121bffb7f7f50830 (https://github.com/libsdl-org/SDL.git) | Zlib | [v3] libraries/sdl-fe30456e94.tar.gz | license files: SDL-fe30456e94e89ef2cab50172121bffb7f7f50830/LICENSE.txt, SDL-fe30456e94e89ef2cab50172121bffb7f7f50830/Xcode-iOS/Demos/data/bitmapfont/license.txt, SDL-fe30456e94e89ef2cab50172121bffb7f7f50830/Xcode/SDL/pkg-support/resources/License.txt, SDL-fe30456e94e89ef2cab50172121bffb7f7f50830/src/hidapi/AUTHORS.txt, SDL-fe30456e94e89ef2cab50172121bffb7f7f50830/src/hidapi/LICENSE-bsd.txt, SDL-fe30456e94e89ef2cab50172121bffb7f7f50830/src/hidapi/LICENSE-gpl3.txt
+- snappy | 946606459314e55d029c85f9a8c46f8809467f0f (https://github.com/google/snappy.git) | BSD-3-Clause | [v3] libraries/snappy-9466064593.tar.gz | license files: snappy-946606459314e55d029c85f9a8c46f8809467f0f/AUTHORS, snappy-946606459314e55d029c85f9a8c46f8809467f0f/COPYING, snappy-946606459314e55d029c85f9a8c46f8809467f0f/COPYING.notestdata
+- soxr | 945b592b70470e29f917f4de89b4281fbbd540c0 (https://git.code.sf.net/p/soxr/code) | LGPL-2.1-or-later | [v3] libraries/soxr-945b592b70.tar.gz | license files: soxr-945b592b70470e29f917f4de89b4281fbbd540c0/AUTHORS, soxr-945b592b70470e29f917f4de89b4281fbbd540c0/COPYING.LGPL, soxr-945b592b70470e29f917f4de89b4281fbbd540c0/LICENCE, soxr-945b592b70470e29f917f4de89b4281fbbd540c0/lsr-tests/COPYING
+- srt | 23af65f7dafb0f65b80312b859f80aeece557924 (https://github.com/Haivision/srt.git) | MPL-2.0 | [v3] libraries/srt-23af65f7da.tar.gz | license files: srt-23af65f7dafb0f65b80312b859f80aeece557924/LICENSE
+- svtav1 | 5fdf6b2f373bd96256bb6b45f892077b1b4431d9 (https://github.com/AOMediaCodec/SVT-AV1.git) | BSD-3-Clause-Patent / AOM patent license | [v3] libraries/svtav1-5fdf6b2f37.tar.gz | license files: SVT-AV1-5fdf6b2f373bd96256bb6b45f892077b1b4431d9/LICENSE-BSD2.md, SVT-AV1-5fdf6b2f373bd96256bb6b45f892077b1b4431d9/LICENSE.md, SVT-AV1-5fdf6b2f373bd96256bb6b45f892077b1b4431d9/third_party/fastfeat/LICENSE, SVT-AV1-5fdf6b2f373bd96256bb6b45f892077b1b4431d9/third_party/safestringlib/LICENSE
+- twolame | 6fced852d4d5cfad58cf9dbe3ea619b08e87d398 (https://github.com/njh/twolame.git) | LGPL-2.1-or-later | [v3] libraries/twolame-6fced852d4.tar.gz | license files: twolame-6fced852d4d5cfad58cf9dbe3ea619b08e87d398/AUTHORS, twolame-6fced852d4d5cfad58cf9dbe3ea619b08e87d398/COPYING
+- uavs3d | 0e20d2c291853f196c68922a264bcd8471d75b68 (https://github.com/uavs3/uavs3d.git) | BSD-3-Clause (?) | [v3] libraries/uavs3d-0e20d2c291.tar.gz | license files: uavs3d-0e20d2c291853f196c68922a264bcd8471d75b68/COPYING
+- libva | f052e984e0c8bf10784198cc311b23c567b1367f (https://github.com/intel/libva.git) | MIT | [v3] libraries/libva-f052e984e0.tar.gz | license files: libva-f052e984e0c8bf10784198cc311b23c567b1367f/COPYING
+- vapoursynth | R82 (https://github.com/vapoursynth/vapoursynth.git) | LGPL-2.1-or-later (headers; runtime external) | [v3] libraries/vapoursynth-R82.tar.gz | license files: vapoursynth-R82/COPYING.LESSER
+- vidstab | e2445c4081658318223762a696eb1c645c2d7168 (https://github.com/georgmartius/vid.stab.git) | GPL-2.0-or-later | [v3] libraries/vidstab-e2445c4081.tar.gz | license files: vid.stab-e2445c4081658318223762a696eb1c645c2d7168/COPYING.LESSER, vid.stab-e2445c4081658318223762a696eb1c645c2d7168/LICENSE
+- vvenc | 7804c92e133983e5d81c88d0ae642201d73ee457 (https://github.com/fraunhoferhhi/vvenc.git) | BSD-3-Clause-Clear | [v3] libraries/vvenc-7804c92e13.tar.gz | license files: vvenc-7804c92e133983e5d81c88d0ae642201d73ee457/AUTHORS.md, vvenc-7804c92e133983e5d81c88d0ae642201d73ee457/LICENSE.txt, vvenc-7804c92e133983e5d81c88d0ae642201d73ee457/thirdparty/nlohmann_json/LICENSE.MIT, vvenc-7804c92e133983e5d81c88d0ae642201d73ee457/thirdparty/simde/COPYING
+- x264 | 0480cb05fa188d37ae87e8f4fd8f1aea3711f7ee (https://code.videolan.org/videolan/x264.git) | GPL-2.0-or-later | [v3] libraries/x264-0480cb05fa.tar.gz | license files: x264-0480cb05fa188d37ae87e8f4fd8f1aea3711f7ee/AUTHORS, x264-0480cb05fa188d37ae87e8f4fd8f1aea3711f7ee/COPYING
+- x265 | 217c4f9b88a06513afb7ea44d55b832d6618f80c (https://github.com/Multicorewareinc/x265.git) | GPL-2.0-or-later | [v3] libraries/x265-217c4f9b88.tar.gz | license files: x265-217c4f9b88a06513afb7ea44d55b832d6618f80c/COPYING, x265-217c4f9b88a06513afb7ea44d55b832d6618f80c/source/dynamicHDR10/LICENSE.txt, x265-217c4f9b88a06513afb7ea44d55b832d6618f80c/source/dynamicHDR10/json11/LICENSE.txt
+- xavs2 | eae1e8b9d12468059bdd7dee893508e470fa83d8 (https://github.com/pkuvcl/xavs2.git) | GPL (version ? - see COPYING) | [v3] libraries/xavs2-eae1e8b9d1.tar.gz | license files: xavs2-eae1e8b9d12468059bdd7dee893508e470fa83d8/COPYING
+- xvid | 2204 (https://svn.xvid.org/trunk/xvidcore) | GPL-2.0-or-later | [v2] gpl-libraries/ (also [v3] v2/gpl-libraries/)
+- zimg | 67e0603271c080e22c8429856dd4a8a56587e61e (https://github.com/sekrit-twc/zimg.git) | WTFPL (?) | [v3] libraries/zimg-67e0603271.tar.gz | license files: zimg-67e0603271c080e22c8429856dd4a8a56587e61e/COPYING
+- nv-codec-headers | ced4f8eba3ba5dd431932cba17928f0dffdaeb2b (https://github.com/FFmpeg/nv-codec-headers.git) | see license files in archive (?) | NOT BUILT for FFmpeg 9.1 (downloaded only); see [v3] transitive/secondary/
+
+Primary count: 106 unique entries {'in-v3': 92, 'missing': 9, 'in-v2': 4, 'not-built': 1}.
+
+4. Transitive libraries (submodules, shaderc DEPS, meson wrap, secondary)
+----------------------------------------------------------------------------
+Linked unless noted build/test-only in v3-work/transitive-audit.md.
+Format: name | pin | license | source in bundle
+
+- proxy-libintl [meson-wrap] | proxy-libintl-0.5.tar.gz (glib subprojects/proxy-libintl.wrap at glib 5cf924587ed1 (meson subprojects download proxy-libintl)) | LGPL-2.1-or-later (?) | [v3] transitive/wraps/proxy-libintl-0.5.tar.gz | wrap_source_hash=f7a1cbd7579baaf575c66f9d99fb6295e9b0684a28b095967cfda17857595303 match=True
+- opus-dnn-model [model-data] | a5177ec6fb7d15058e99e57029746100121f68e4890b1467d4094aa336b6013e (opus autogen.sh at f1afc4222aff (50-libopus.sh dockerdl ./autogen.sh -> dnn/download_model.sh <sha256>, checksum-verified)) | model data - license not established (GAP) | [v3] transitive/secondary/opus_data-a5177ec6fb7d15058e99e57029746100121f68e4890b1467d4094aa336b6013e.tar.gz | sha256 matches pinned hash in filename/autogen.sh; DNN model weights extracted into opus tree before configure
+- gnulib [secondary] | f9e4c24e9bf3f878a11505a8d06bec965f0fca02 (20-libiconv.sh SCRIPT_COMMIT2 (github mirror of git.savannah.gnu.org gnulib)) | GPL/LGPL per module | [v3] transitive/secondary/gnulib-f9e4c24e9bf3.tar.gz | archive_root=gnulib-f9e4c24e9bf3f878a11505a8d06bec965f0fca02
+- mingw-w64 [secondary] | 41eb042358a52011b35350392130dcdc94a8ead8 (10-mingw.sh SCRIPT_COMMIT (upstream git.code.sf.net; fetched via GitHub mirror at same commit)) | see mingw-w64 entry in section 3 | [v3] transitive/secondary/mingw-w64-41eb042358a5.tar.gz | archive_root=mingw-w64-41eb042358a52011b35350392130dcdc94a8ead8
+- nv-codec-headers-sdk11.1 [secondary] | 833faee5f7b8d3f56444347c587f4aed11ee213f (50-ffnvcodec.sh SCRIPT_COMMIT3 (downloaded in dl phase, NOT built for FFmpeg 9.1)) | MIT (headers, NOT built for 9.1) | [v3] transitive/secondary/nv-codec-headers-sdk11.1-833faee5f7b8.tar.gz | archive_root=nv-codec-headers-833faee5f7b8d3f56444347c587f4aed11ee213f
+- nv-codec-headers-sdk13.0 [secondary] | ced4f8eba3ba5dd431932cba17928f0dffdaeb2b (50-ffnvcodec.sh SCRIPT_COMMIT2 (downloaded in dl phase, NOT built for FFmpeg 9.1)) | MIT (headers, NOT built for 9.1) | [v3] transitive/secondary/nv-codec-headers-sdk13.0-ced4f8eba3ba.tar.gz | archive_root=nv-codec-headers-ced4f8eba3ba5dd431932cba17928f0dffdaeb2b
+- opencl-icd-loader [secondary] | d0be526adb156de7f701024acc811182c984d4c5 (45-opencl.sh SCRIPT_COMMIT2) | Apache-2.0 | [v3] transitive/secondary/opencl-icd-loader-d0be526adb15.tar.gz | archive_root=OpenCL-ICD-Loader-d0be526adb156de7f701024acc811182c984d4c5
+- publicsuffix-list [secondary] | ee4f2faaca9387a7cf3d433e68484b82c9542543 (50-libcurl/40-libpsl.sh SCRIPT_COMMIT2) | MPL-2.0 (data) | [v3] transitive/secondary/publicsuffix-list-ee4f2faaca93.tar.gz | archive_root=list-ee4f2faaca9387a7cf3d433e68484b82c9542543
+- vulkan-headers-dup [secondary] | v1.4.368 (47-vulkan/45-vulkan-loader.sh SCRIPT_COMMIT2 (same tag as 40-vulkan-headers.sh primary)) | Apache-2.0 OR MIT | [v3] transitive/secondary/vulkan-headers-dup-v1.4.368.tar.gz | archive_root=Vulkan-Headers-1.4.368
+- shaderc--third_party-abseil_cpp [shaderc-dep] | dbf88f932096c7f7714356e919f04749eb87c3e9 (shaderc DEPS at 05814952134d09f8b54ae925afe578fc341cf6c1 (utils/git-sync-deps)) | Apache-2.0 | [v3] transitive/shaderc/shaderc--third_party-abseil_cpp-dbf88f932096.tar.gz | archive_root=abseil-cpp-dbf88f932096c7f7714356e919f04749eb87c3e9
+- shaderc--third_party-effcee [shaderc-dep] | 66c954c82ab04686b3b3583adbdc7c06c891cc29 (shaderc DEPS at 05814952134d09f8b54ae925afe578fc341cf6c1 (utils/git-sync-deps)) | Apache-2.0 | [v3] transitive/shaderc/shaderc--third_party-effcee-66c954c82ab0.tar.gz | archive_root=effcee-66c954c82ab04686b3b3583adbdc7c06c891cc29
+- shaderc--third_party-glslang [shaderc-dep] | 385445a87d21d7a5c7bee2f7bef8a87850f6bf28 (shaderc DEPS at 05814952134d09f8b54ae925afe578fc341cf6c1 (utils/git-sync-deps)) | BSD-3-Clause / Apache-2.0 (see LICENSE) | [v3] transitive/shaderc/shaderc--third_party-glslang-385445a87d21.tar.gz | archive_root=glslang-385445a87d21d7a5c7bee2f7bef8a87850f6bf28
+- shaderc--third_party-googletest [shaderc-dep] | 52eb8108c5bdec04579160ae17225d66034bd723 (shaderc DEPS at 05814952134d09f8b54ae925afe578fc341cf6c1 (utils/git-sync-deps)) | BSD-3-Clause | [v3] transitive/shaderc/shaderc--third_party-googletest-52eb8108c5bd.tar.gz | archive_root=googletest-52eb8108c5bdec04579160ae17225d66034bd723
+- shaderc--third_party-re2 [shaderc-dep] | 2da0056814cf180480a19f5cf811e7e1c054bf6d (shaderc DEPS at 05814952134d09f8b54ae925afe578fc341cf6c1 (utils/git-sync-deps)) | BSD-3-Clause | [v3] transitive/shaderc/shaderc--third_party-re2-2da0056814cf.tar.gz | archive_root=re2-2da0056814cf180480a19f5cf811e7e1c054bf6d
+- shaderc--third_party-spirv-headers [shaderc-dep] | 5c6004e758e0c80185ef2cee93ae5c10fa342a5b (shaderc DEPS at 05814952134d09f8b54ae925afe578fc341cf6c1 (utils/git-sync-deps)) | MIT | [v3] transitive/shaderc/shaderc--third_party-spirv-headers-5c6004e758e0.tar.gz | archive_root=SPIRV-Headers-5c6004e758e0c80185ef2cee93ae5c10fa342a5b
+- shaderc--third_party-spirv-tools [shaderc-dep] | 45d4e0402a9900af83e97fe8ed6786f4c33bf65c (shaderc DEPS at 05814952134d09f8b54ae925afe578fc341cf6c1 (utils/git-sync-deps)) | Apache-2.0 | [v3] transitive/shaderc/shaderc--third_party-spirv-tools-45d4e0402a99.tar.gz | archive_root=SPIRV-Tools-45d4e0402a9900af83e97fe8ed6786f4c33bf65c
+- glib--subprojects-gvdb [submodule] | 93b9891602b0428e1303ba6e94b46de6a11314f8 (gitlink in glib@5cf924587ed152260d85c6ca8733546bcad5ee42 (scripts.d/50-librsvg/10-glib.sh: git submodule update --init --recursive)) | LGPL-2.1-or-later (?) | [v3] transitive/submodules/glib--subprojects-gvdb-93b9891602b0.tar.gz | archive_root=gvdb-93b9891602b0428e1303ba6e94b46de6a11314f8
+- libjxl--third_party-highway [submodule] | 457c891775a7397bdb0376bb1031e6e027af1c48 (gitlink in libjxl@a14f4e0ff32c07cbd19eae144c850e8bbfee2261 (scripts.d/50-libjxl/50-libjxl.sh: git submodule update --init --recursive)) | Apache-2.0 OR BSD-3-Clause | [v3] transitive/submodules/libjxl--third_party-highway-457c891775a7.tar.gz | archive_root=highway-457c891775a7397bdb0376bb1031e6e027af1c48
+- libplacebo--3rdparty-Vulkan-Headers [submodule] | 74d8a6cb930c68ef617b202c3ff3c59d919e086b (gitlink in libplacebo@e608e5b799b6515af2689fddbbed66ffae7b724c (scripts.d/50-libplacebo.sh: git submodule update --init --recursive)) | Apache-2.0 OR MIT | [v3] transitive/submodules/libplacebo--3rdparty-Vulkan-Headers-74d8a6cb930c.tar.gz | archive_root=Vulkan-Headers-74d8a6cb930c68ef617b202c3ff3c59d919e086b
+- libplacebo--3rdparty-fast_float [submodule] | 97b54ca9e75f5303507699d27c6b4f4efe4641a1 (gitlink in libplacebo@e608e5b799b6515af2689fddbbed66ffae7b724c (scripts.d/50-libplacebo.sh: git submodule update --init --recursive)) | Apache-2.0 OR MIT OR BSL-1.0 | [v3] transitive/submodules/libplacebo--3rdparty-fast_float-97b54ca9e75f.tar.gz | archive_root=fast_float-97b54ca9e75f5303507699d27c6b4f4efe4641a1
+- libplacebo--3rdparty-glad [submodule] | 73db193f853e2ee079bf3ca8a64aa2eaf6459043 (gitlink in libplacebo@e608e5b799b6515af2689fddbbed66ffae7b724c (scripts.d/50-libplacebo.sh: git submodule update --init --recursive)) | MIT / Apache-2.0 / CC0 (generated loader, see archive) | [v3] transitive/submodules/libplacebo--3rdparty-glad-73db193f853e.tar.gz | archive_root=glad-73db193f853e2ee079bf3ca8a64aa2eaf6459043
+- libplacebo--3rdparty-jinja [submodule] | 15206881c006c79667fe5154fe80c01c65410679 (gitlink in libplacebo@e608e5b799b6515af2689fddbbed66ffae7b724c (scripts.d/50-libplacebo.sh: git submodule update --init --recursive)) | BSD-3-Clause | [v3] transitive/submodules/libplacebo--3rdparty-jinja-15206881c006.tar.gz | archive_root=jinja-15206881c006c79667fe5154fe80c01c65410679
+- libplacebo--3rdparty-markupsafe [submodule] | 297fc8e356e6836a62087949245d09a28e9f1b13 (gitlink in libplacebo@e608e5b799b6515af2689fddbbed66ffae7b724c (scripts.d/50-libplacebo.sh: git submodule update --init --recursive)) | BSD-3-Clause | [v3] transitive/submodules/libplacebo--3rdparty-markupsafe-297fc8e356e6.tar.gz | archive_root=markupsafe-297fc8e356e6836a62087949245d09a28e9f1b13
+- libplacebo--demos-3rdparty-nuklear [submodule] | 242f35efa067a46c595645eeda7b1771ea1f83b1 (gitlink in libplacebo@e608e5b799b6515af2689fddbbed66ffae7b724c (scripts.d/50-libplacebo.sh: git submodule update --init --recursive)) | MIT OR public domain (?) | [v3] transitive/submodules/libplacebo--demos-3rdparty-nuklear-242f35efa067.tar.gz | archive_root=Nuklear-242f35efa067a46c595645eeda7b1771ea1f83b1
+- mbedtls--framework [submodule] | ced31491c5ec907a6be533512f19dc1779230ac1 (gitlink in mbedtls@v4.3.0 (scripts.d/50-librist/40-mbedtls.sh: git submodule update --init --recursive)) | Apache-2.0 OR GPL-2.0-or-later (?) | [v3] transitive/submodules/mbedtls--framework-ced31491c5ec.tar.gz | archive_root=mbedtls-framework-ced31491c5ec907a6be533512f19dc1779230ac1
+- mbedtls--tf-psa-crypto [submodule] | 1161f3fc92b07e4d9f88a80ea735891de20308a7 (gitlink in mbedtls@v4.3.0 (scripts.d/50-librist/40-mbedtls.sh: git submodule update --init --recursive)) | Apache-2.0 OR GPL-2.0-or-later | [v3] transitive/submodules/mbedtls--tf-psa-crypto-1161f3fc92b0.tar.gz | archive_root=TF-PSA-Crypto-1161f3fc92b07e4d9f88a80ea735891de20308a7
+- mbedtls--tf-psa-crypto-drivers-pqcp-mldsa-native [submodule] | 5772b4f4a0105694b1203abb582273f78fa951b7 (gitlink in mbedtls@1161f3fc92b07e4d9f88a80ea735891de20308a7 (scripts.d/50-librist/40-mbedtls.sh: git submodule update --init --recursive)) | Apache-2.0 OR GPL-2.0-or-later | [v3] transitive/submodules/mbedtls--tf-psa-crypto-drivers-pqcp-mldsa-native-5772b4f4a010.tar.gz | archive_root=mldsa-native-5772b4f4a0105694b1203abb582273f78fa951b7
+- mbedtls--tf-psa-crypto-framework [submodule] | ced31491c5ec907a6be533512f19dc1779230ac1 (gitlink in mbedtls@1161f3fc92b07e4d9f88a80ea735891de20308a7 (scripts.d/50-librist/40-mbedtls.sh: git submodule update --init --recursive)) | Apache-2.0 OR GPL-2.0-or-later | [v3] transitive/submodules/mbedtls--tf-psa-crypto-framework-ced31491c5ec.tar.gz | archive_root=mbedtls-framework-ced31491c5ec907a6be533512f19dc1779230ac1
+- nghttp3--lib-sfparse [submodule] | 4b313cfd2e1b389ae632b36dcd50402307289af2 (gitlink in nghttp3@e06a63ac6a0267149b480cd7fe04c8ea9a366d9e (scripts.d/50-libcurl/40-nghttp3.sh: git submodule update --init --recursive)) | MIT (?) | [v3] transitive/submodules/nghttp3--lib-sfparse-4b313cfd2e1b.tar.gz | archive_root=sfparse-4b313cfd2e1b389ae632b36dcd50402307289af2
+- nghttp3--lib-sfparse-munit [submodule] | 11e8e3466b2d6a8bdfd4b05a3d1ee7805c5d3442 (gitlink in nghttp3@4b313cfd2e1b389ae632b36dcd50402307289af2 (scripts.d/50-libcurl/40-nghttp3.sh: git submodule update --init --recursive)) | MIT (?) | [v3] transitive/submodules/nghttp3--lib-sfparse-munit-11e8e3466b2d.tar.gz | archive_root=munit-11e8e3466b2d6a8bdfd4b05a3d1ee7805c5d3442
+- openssl--cloudflare-quiche [submodule] | 7ab6a55cfe471267d61e4d28ba43d41defcd87e0 (gitlink in openssl@openssl-3.6.5 (scripts.d/25-openssl.sh: git submodule update --init --recursive)) | see license files in archive (not individually verified in this draft) | [v3] transitive/submodules/openssl--cloudflare-quiche-7ab6a55cfe47.tar.gz | archive_root=quiche-7ab6a55cfe471267d61e4d28ba43d41defcd87e0
+- openssl--cloudflare-quiche-quiche-deps-boringssl [submodule] | f1c75347daa2ea81a941e953f2263e0a4d970c8d (gitlink in openssl@7ab6a55cfe471267d61e4d28ba43d41defcd87e0 (scripts.d/25-openssl.sh: git submodule update --init --recursive)) | see license files in archive (not individually verified in this draft) | [v3] transitive/submodules/openssl--cloudflare-quiche-quiche-deps-boringssl-f1c75347daa2.tar.gz | archive_root=boringssl-f1c75347daa2ea81a941e953f2263e0a4d970c8d
+- openssl--fuzz-corpora [submodule] | ce771805c094d098c25a218bc8e9f7344eccbc5a (gitlink in openssl@openssl-3.6.5 (scripts.d/25-openssl.sh: git submodule update --init --recursive)) | see license files in archive (not individually verified in this draft) | [v3] transitive/submodules/openssl--fuzz-corpora-ce771805c094.tar.gz | archive_root=fuzz-corpora-ce771805c094d098c25a218bc8e9f7344eccbc5a
+- openssl--gost-engine [submodule] | 74b1f4fddbc2d6de969815b1992ddc1ae7c643fe (gitlink in openssl@openssl-3.6.5 (scripts.d/25-openssl.sh: git submodule update --init --recursive)) | see license files in archive (not individually verified in this draft) | [v3] transitive/submodules/openssl--gost-engine-74b1f4fddbc2.tar.gz | archive_root=engine-74b1f4fddbc2d6de969815b1992ddc1ae7c643fe
+- openssl--gost-engine-libprov [submodule] | 0b445c73ae1e87577430c6884cdeeca1afa36dbd (gitlink in openssl@74b1f4fddbc2d6de969815b1992ddc1ae7c643fe (scripts.d/25-openssl.sh: git submodule update --init --recursive)) | see license files in archive (not individually verified in this draft) | [v3] transitive/submodules/openssl--gost-engine-libprov-0b445c73ae1e.tar.gz | archive_root=libprov-0b445c73ae1e87577430c6884cdeeca1afa36dbd
+- openssl--krb5 [submodule] | 784c38f50e70a739400cdd3f2620bac2e2788e6c (gitlink in openssl@openssl-3.6.5 (scripts.d/25-openssl.sh: git submodule update --init --recursive)) | see license files in archive (not individually verified in this draft) | [v3] transitive/submodules/openssl--krb5-784c38f50e70.tar.gz | archive_root=krb5-784c38f50e70a739400cdd3f2620bac2e2788e6c
+- openssl--oqs-provider [submodule] | 7bc597c04b534ddea9b6654481deb31ded8e1bbc (gitlink in openssl@openssl-3.6.5 (scripts.d/25-openssl.sh: git submodule update --init --recursive)) | see license files in archive (not individually verified in this draft) | [v3] transitive/submodules/openssl--oqs-provider-7bc597c04b53.tar.gz | archive_root=oqs-provider-7bc597c04b534ddea9b6654481deb31ded8e1bbc
+- openssl--pkcs11-provider [submodule] | 64fc325ac0f91d03d76b3546df2998d3a38c525b (gitlink in openssl@openssl-3.6.5 (scripts.d/25-openssl.sh: git submodule update --init --recursive)) | see license files in archive (not individually verified in this draft) | [v3] transitive/submodules/openssl--pkcs11-provider-64fc325ac0f9.tar.gz | archive_root=pkcs11-provider-64fc325ac0f91d03d76b3546df2998d3a38c525b
+- openssl--pkcs11-provider-python-ecdsa [submodule] | ea9666903c109a8e88a37eb1c60d4e98f01f0299 (gitlink in openssl@64fc325ac0f91d03d76b3546df2998d3a38c525b (scripts.d/25-openssl.sh: git submodule update --init --recursive)) | see license files in archive (not individually verified in this draft) | [v3] transitive/submodules/openssl--pkcs11-provider-python-ecdsa-ea9666903c10.tar.gz | archive_root=python-ecdsa-ea9666903c109a8e88a37eb1c60d4e98f01f0299
+- openssl--pkcs11-provider-tlsfuzzer [submodule] | 32fcb0d8e78fd9ffc4568d11ba5916936a46af8c (gitlink in openssl@64fc325ac0f91d03d76b3546df2998d3a38c525b (scripts.d/25-openssl.sh: git submodule update --init --recursive)) | see license files in archive (not individually verified in this draft) | [v3] transitive/submodules/openssl--pkcs11-provider-tlsfuzzer-32fcb0d8e78f.tar.gz | archive_root=tlsfuzzer-32fcb0d8e78fd9ffc4568d11ba5916936a46af8c
+- openssl--pkcs11-provider-tlslite-ng [submodule] | 4e16574d7c52f17c81c3f5e0aa547776a67fdf8e (gitlink in openssl@64fc325ac0f91d03d76b3546df2998d3a38c525b (scripts.d/25-openssl.sh: git submodule update --init --recursive)) | see license files in archive (not individually verified in this draft) | [v3] transitive/submodules/openssl--pkcs11-provider-tlslite-ng-4e16574d7c52.tar.gz | archive_root=tlslite-ng-4e16574d7c52f17c81c3f5e0aa547776a67fdf8e
+- openssl--python-ecdsa [submodule] | 4096fa01715929e08b97e73f3173aee9d57f2a3f (gitlink in openssl@openssl-3.6.5 (scripts.d/25-openssl.sh: git submodule update --init --recursive)) | see license files in archive (not individually verified in this draft) | [v3] transitive/submodules/openssl--python-ecdsa-4096fa017159.tar.gz | archive_root=python-ecdsa-4096fa01715929e08b97e73f3173aee9d57f2a3f
+- openssl--tlsfuzzer [submodule] | 61f45d9701294fd87ef92d2a7e3dfb076653a562 (gitlink in openssl@openssl-3.6.5 (scripts.d/25-openssl.sh: git submodule update --init --recursive)) | see license files in archive (not individually verified in this draft) | [v3] transitive/submodules/openssl--tlsfuzzer-61f45d970129.tar.gz | archive_root=tlsfuzzer-61f45d9701294fd87ef92d2a7e3dfb076653a562
+- openssl--tlslite-ng [submodule] | 77ef321dde1a9e6bcf94d73c80f8789a770d8031 (gitlink in openssl@openssl-3.6.5 (scripts.d/25-openssl.sh: git submodule update --init --recursive)) | see license files in archive (not individually verified in this draft) | [v3] transitive/submodules/openssl--tlslite-ng-77ef321dde1a.tar.gz | archive_root=tlslite-ng-77ef321dde1a9e6bcf94d73c80f8789a770d8031
+- zimg--graphengine [submodule] | cb5b2ce13384ec2491f0c37256ea210034799f69 (gitlink in zimg@67e0603271c080e22c8429856dd4a8a56587e61e (scripts.d/50-zimg.sh: git submodule update --init --recursive)) | MIT (?) | [v3] transitive/submodules/zimg--graphengine-cb5b2ce13384.tar.gz | archive_root=graphengine-cb5b2ce13384ec2491f0c37256ea210034799f69
+- zimg--graphengine-test-googletest [submodule] | e2239ee6043f73722e7aa812a459f54a28552929 (gitlink in zimg@cb5b2ce13384ec2491f0c37256ea210034799f69 (scripts.d/50-zimg.sh: git submodule update --init --recursive)) | BSD-3-Clause | [v3] transitive/submodules/zimg--graphengine-test-googletest-e2239ee6043f.tar.gz | archive_root=googletest-e2239ee6043f73722e7aa812a459f54a28552929
+- zimg--test-extra-googletest [submodule] | 6910c9d9165801d8827d628cb72eb7ea9dd538c5 (gitlink in zimg@67e0603271c080e22c8429856dd4a8a56587e61e (scripts.d/50-zimg.sh: git submodule update --init --recursive)) | BSD-3-Clause | [v3] transitive/submodules/zimg--test-extra-googletest-6910c9d91658.tar.gz | archive_root=googletest-6910c9d9165801d8827d628cb72eb7ea9dd538c5
+
+Note: gnulib, mingw-w64, opencl-icd-loader and publicsuffix-list also appear in section 3 (same pin, duplicate archive copies).
+
+Transitive count: 47 {'meson-wrap': 1, 'model-data': 1, 'secondary': 7, 'shaderc-dep': 7, 'submodule': 31}. Missing test-only OpenSSL submodules pyca-cryptography@0e855f95 and wycheproof@aca47066: NOT IN BUNDLE, not linked.
+
+5. Toolchain runtime statically linked into ffmpeg.exe/ffprobe.exe
+--------------------------------------------------------------------
+Evidence: images/base-win64/Dockerfile (CFLAGS/CXXFLAGS/LDFLAGS include
+-static-libgcc -static-libstdc++; all *.dll/*.dll.a deleted under /opt/ct-ng),
+FFmpeg config --extra-libs=-lgomp --extra-ldflags=-pthread, PE imports are
+Windows system DLLs only (reconciliation.md).
+
+- libgcc / libgcc_eh, libstdc++, libgomp | GCC 16.2.0
+  (ct-ng-config CT_GCC_VERSION="16.2.0", CT_CC_GCC_LIBGOMP=y,
+  CT_CC_GCC_STATIC_LIBSTDCXX=y, C+C++ only, --enable-default-ssp)
+  | GPL-3.0-or-later WITH GCC-exception-3.1 (runtime libraries; COPYING.RUNTIME
+  in archive) | [v4] runtime/gcc-16.2.0.tar.xz
+  Upstream (official GNU, TLS): https://ftp.gnu.org/gnu/gcc/gcc-16.2.0/gcc-16.2.0.tar.xz
+  Size 107200820 bytes, Last-Modified 2026-08-07.
+  SHA-256 e6738e29597f733270731aa90600f37ffdc045079dfc27ec7e8192cc81085c3e
+  SHA-512 c51c30ca7422d0cbecf504b2e0f33c3aca31e0f90a76b65217f465163fa6fa17b3f5de39e145c47e5bab90ac0ce7fff3b03c8d553ae36e01faaea5a50f8648d1
+  Detached signature staged alongside: gcc-16.2.0.tar.xz.sig (not verified -
+  no release keyring on this machine; SHA-256 cross-confirmed against
+  independent distro records, see runtime-audit-v4.md).
+  CAVEAT: crosstool-ng was cloned unpinned in the Dockerfile and
+  CT_PATCH_BUNDLED=y / CT_GCC_PATCH_ORDER="global", so ct-ng bundled patches
+  from an unknown ct-ng HEAD (config generated by 1.29.0.36_fbb6372) may have
+  been applied to this pristine tarball. Exact patched runtime source is
+  therefore NOT fully recovered - GAP, see runtime-audit-v4.md.
+  libssp: CT_CC_GCC_LIBSSP is not set, so no separate libssp is expected;
+  -fstack-protector-strong runtime support is assumed from libgcc/mingw crt.
+  Symbol-level confirmation still needed - GAP.
+- mingw-w64 headers, mingw-w64-crt (startup, UCRT, wildcard), winpthreads
+  (static, --disable-shared --enable-static; -pthread)
+  | commit 41eb042358a52011b35350392130dcdc94a8ead8
+  (scripts.d/10-mingw.sh, rebuilt into sysroot over the ct-ng layer;
+  headers --with-default-win32-winnt=0x601 --with-default-msvcrt=ucrt)
+  | ZPL-2.1/BSD-style + public-domain headers; winpthreads MIT/BSD-style
+  | [v3] libraries/mingw-41eb042358.tar.gz
+  Note: the ct-ng bootstrap layer used mingw-w64 v14.0.0
+  (CT_MINGW_W64_VERSION="v14.0.0", UCRT, posix threads) to build GCC itself;
+  final headers/crt/winpthreads are the 41eb0423 rebuild above. The v14.0.0
+  release tarball is NOT in the bundle - GAP if deemed corresponding source.
+- binutils 2.47, GMP 6.3.0, MPFR 4.2.2, MPC 1.4.1, ISL 0.28, gettext 1.0,
+  zlib 1.3.2, zstd 1.5.7 (ct-ng companion/host libs), mold 2.42.1 (present,
+  not default linker; CT_BINUTILS_LINKER_DEFAULT="bfd")
+  | build tools only, no code linked into the EXEs (except crt glue above)
+  | versions pinned in ct-ng-config, tarballs NOT fetched/in bundle.
+- Rust standard library (std/core/alloc/compiler-rt, x86_64-pc-windows-gnu,
+  statically linked via rav1e + librsvg) | rustc version UNPINNED
+  (rustup latest-stable at base-image build) | MIT OR Apache-2.0
+  | NOT IN BUNDLE - GAP, exact version unrecorded.
+- Windows system DLLs / UCRT and vendor runtimes loaded at runtime
+  (vulkan-1 via shim, OpenCL.dll, AMF/AviSynth/VapourSynth/NVIDIA DLLs)
+  are OS/vendor components, not bundled.
+
+6. Cargo crates (librsvg + rav1e)
+----------------------------------
+Source: [v3] transitive/cargo-librsvg/*.crate and transitive/cargo-rav1e/*.crate,
+each verified against its Cargo.lock checksum (transitive-audit.md section 4).
+Many are build/proc-macro or other-platform crates vendored by cargo but not
+linked into the win64 EXEs; the linked subset was not symbol-audited.
+License per crate: see license files inside each .crate archive - NOT
+individually harvested in this draft (GAP; most crates are MIT and/or
+Apache-2.0, but that must not be asserted per-crate without checking).
+rav1e caveat: build ran `cargo update cc`; fetched cc-1.2.26 is the locked
+version, the actually-built cc (build-only, not linked) is unpinned - GAP.
+
+cargo-librsvg: 352 crates
+- adler2-2.0.1 | 2.0.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/adler2-2.0.1.crate
+- aes-0.9.3 | 0.9.3 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/aes-0.9.3.crate
+- ahash-0.8.12 | 0.8.12 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/ahash-0.8.12.crate
+- aho-corasick-1.1.5 | 1.1.5 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/aho-corasick-1.1.5.crate
+- alloca-0.4.0 | 0.4.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/alloca-0.4.0.crate
+- android_system_properties-0.1.6 | 0.1.6 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/android_system_properties-0.1.6.crate
+- anes-0.1.6 | 0.1.6 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/anes-0.1.6.crate
+- anstream-1.0.0 | 1.0.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/anstream-1.0.0.crate
+- anstyle-1.0.14 | 1.0.14 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/anstyle-1.0.14.crate
+- anstyle-parse-1.0.0 | 1.0.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/anstyle-parse-1.0.0.crate
+- anstyle-query-1.1.5 | 1.1.5 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/anstyle-query-1.1.5.crate
+- anstyle-wincon-3.0.11 | 3.0.11 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/anstyle-wincon-3.0.11.crate
+- approx-0.5.1 | 0.5.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/approx-0.5.1.crate
+- arbitrary-1.5.0 | 1.5.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/arbitrary-1.5.0.crate
+- assert_cmd-2.2.2 | 2.2.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/assert_cmd-2.2.2.crate
+- autocfg-1.5.1 | 1.5.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/autocfg-1.5.1.crate
+- av-data-0.4.4 | 0.4.4 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/av-data-0.4.4.crate
+- bit-set-0.11.1 | 0.11.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/bit-set-0.11.1.crate
+- bit-vec-0.10.1 | 0.10.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/bit-vec-0.10.1.crate
+- bitflags-1.3.2 | 1.3.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/bitflags-1.3.2.crate
+- bitflags-2.13.2 | 2.13.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/bitflags-2.13.2.crate
+- bitreader-0.3.11 | 0.3.11 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/bitreader-0.3.11.crate
+- block-0.1.6 | 0.1.6 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/block-0.1.6.crate
+- block-buffer-0.12.1 | 0.12.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/block-buffer-0.12.1.crate
+- block-padding-0.4.2 | 0.4.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/block-padding-0.4.2.crate
+- borsh-1.8.1 | 1.8.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/borsh-1.8.1.crate
+- borsh-derive-1.8.1 | 1.8.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/borsh-derive-1.8.1.crate
+- bstr-1.13.1 | 1.13.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/bstr-1.13.1.crate
+- bumpalo-3.20.3 | 3.20.3 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/bumpalo-3.20.3.crate
+- byte-slice-cast-1.2.3 | 1.2.3 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/byte-slice-cast-1.2.3.crate
+- bytemuck-1.25.2 | 1.25.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/bytemuck-1.25.2.crate
+- byteorder-1.5.0 | 1.5.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/byteorder-1.5.0.crate
+- byteorder-lite-0.1.0 | 0.1.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/byteorder-lite-0.1.0.crate
+- bytes-1.12.1 | 1.12.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/bytes-1.12.1.crate
+- cairo-rs-0.22.9 | 0.22.9 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/cairo-rs-0.22.9.crate
+- cairo-sys-rs-0.22.9 | 0.22.9 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/cairo-sys-rs-0.22.9.crate
+- cast-0.3.0 | 0.3.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/cast-0.3.0.crate
+- cbc-0.2.1 | 0.2.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/cbc-0.2.1.crate
+- cc-1.10.0 | 1.10.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/cc-1.10.0.crate
+- cfg-expr-0.20.10 | 0.20.10 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/cfg-expr-0.20.10.crate
+- cfg-if-1.0.5 | 1.0.5 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/cfg-if-1.0.5.crate
+- cfg_aliases-0.2.2 | 0.2.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/cfg_aliases-0.2.2.crate
+- chacha20-0.10.2 | 0.10.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/chacha20-0.10.2.crate
+- chrono-0.4.45 | 0.4.45 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/chrono-0.4.45.crate
+- ciborium-0.2.2 | 0.2.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/ciborium-0.2.2.crate
+- ciborium-io-0.2.2 | 0.2.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/ciborium-io-0.2.2.crate
+- ciborium-ll-0.2.2 | 0.2.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/ciborium-ll-0.2.2.crate
+- cipher-0.5.2 | 0.5.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/cipher-0.5.2.crate
+- clap-4.6.7 | 4.6.7 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/clap-4.6.7.crate
+- clap_builder-4.6.7 | 4.6.7 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/clap_builder-4.6.7.crate
+- clap_complete-4.6.11 | 4.6.11 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/clap_complete-4.6.11.crate
+- clap_derive-4.6.7 | 4.6.7 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/clap_derive-4.6.7.crate
+- clap_lex-1.1.1 | 1.1.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/clap_lex-1.1.1.crate
+- color_quant-1.1.0 | 1.1.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/color_quant-1.1.0.crate
+- colorchoice-1.0.5 | 1.0.5 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/colorchoice-1.0.5.crate
+- const-oid-0.10.2 | 0.10.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/const-oid-0.10.2.crate
+- core-foundation-sys-0.8.7 | 0.8.7 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/core-foundation-sys-0.8.7.crate
+- core_detect-1.0.0 | 1.0.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/core_detect-1.0.0.crate
+- cpubits-0.1.1 | 0.1.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/cpubits-0.1.1.crate
+- cpufeatures-0.3.1 | 0.3.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/cpufeatures-0.3.1.crate
+- crc32fast-1.5.3 | 1.5.3 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/crc32fast-1.5.3.crate
+- criterion-0.8.2 | 0.8.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/criterion-0.8.2.crate
+- criterion-plot-0.8.2 | 0.8.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/criterion-plot-0.8.2.crate
+- crossbeam-deque-0.8.8 | 0.8.8 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/crossbeam-deque-0.8.8.crate
+- crossbeam-epoch-0.9.21 | 0.9.21 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/crossbeam-epoch-0.9.21.crate
+- crossbeam-utils-0.8.23 | 0.8.23 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/crossbeam-utils-0.8.23.crate
+- crunchy-0.2.4 | 0.2.4 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/crunchy-0.2.4.crate
+- crypto-common-0.2.2 | 0.2.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/crypto-common-0.2.2.crate
+- cssparser-0.37.0 | 0.37.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/cssparser-0.37.0.crate
+- cssparser-color-0.5.0 | 0.5.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/cssparser-color-0.5.0.crate
+- cssparser-macros-0.7.1 | 0.7.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/cssparser-macros-0.7.1.crate
+- data-url-0.3.2 | 0.3.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/data-url-0.3.2.crate
+- dav1d-0.11.1 | 0.11.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/dav1d-0.11.1.crate
+- dav1d-sys-0.8.3 | 0.8.3 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/dav1d-sys-0.8.3.crate
+- defmt-1.2.0 | 1.2.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/defmt-1.2.0.crate
+- defmt-macros-1.2.0 | 1.2.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/defmt-macros-1.2.0.crate
+- defmt-parser-1.1.0 | 1.1.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/defmt-parser-1.1.0.crate
+- deranged-0.5.9 | 0.5.9 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/deranged-0.5.9.crate
+- derive_more-2.1.1 | 2.1.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/derive_more-2.1.1.crate
+- derive_more-impl-2.1.1 | 2.1.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/derive_more-impl-2.1.1.crate
+- diff-0.1.13 | 0.1.13 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/diff-0.1.13.crate
+- difflib-0.4.0 | 0.4.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/difflib-0.4.0.crate
+- digest-0.11.3 | 0.11.3 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/digest-0.11.3.crate
+- displaydoc-0.2.7 | 0.2.7 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/displaydoc-0.2.7.crate
+- dlib-0.5.3 | 0.5.3 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/dlib-0.5.3.crate
+- dtoa-1.0.11 | 1.0.11 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/dtoa-1.0.11.crate
+- dtoa-short-0.3.5 | 0.3.5 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/dtoa-short-0.3.5.crate
+- ecb-0.2.1 | 0.2.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/ecb-0.2.1.crate
+- either-1.19.0 | 1.19.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/either-1.19.0.crate
+- encoding_rs-0.8.42 | 0.8.42 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/encoding_rs-0.8.42.crate
+- equivalent-1.0.3 | 1.0.3 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/equivalent-1.0.3.crate
+- errno-0.3.14 | 0.3.14 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/errno-0.3.14.crate
+- fallible_collections-0.4.9 | 0.4.9 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/fallible_collections-0.4.9.crate
+- fastrand-2.5.0 | 2.5.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/fastrand-2.5.0.crate
+- fdeflate-0.3.7 | 0.3.7 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/fdeflate-0.3.7.crate
+- find-msvc-tools-0.1.15 | 0.1.15 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/find-msvc-tools-0.1.15.crate
+- flate2-1.1.10 | 1.1.10 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/flate2-1.1.10.crate
+- float-cmp-0.10.0 | 0.10.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/float-cmp-0.10.0.crate
+- fnv-1.0.7 | 1.0.7 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/fnv-1.0.7.crate
+- form_urlencoded-1.2.2 | 1.2.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/form_urlencoded-1.2.2.crate
+- futures-channel-0.3.34 | 0.3.34 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/futures-channel-0.3.34.crate
+- futures-core-0.3.34 | 0.3.34 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/futures-core-0.3.34.crate
+- futures-executor-0.3.34 | 0.3.34 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/futures-executor-0.3.34.crate
+- futures-io-0.3.34 | 0.3.34 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/futures-io-0.3.34.crate
+- futures-macro-0.3.34 | 0.3.34 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/futures-macro-0.3.34.crate
+- futures-task-0.3.34 | 0.3.34 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/futures-task-0.3.34.crate
+- futures-util-0.3.34 | 0.3.34 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/futures-util-0.3.34.crate
+- gdk-pixbuf-0.22.0 | 0.22.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/gdk-pixbuf-0.22.0.crate
+- gdk-pixbuf-sys-0.22.9 | 0.22.9 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/gdk-pixbuf-sys-0.22.9.crate
+- getrandom-0.4.3 | 0.4.3 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/getrandom-0.4.3.crate
+- gif-0.14.2 | 0.14.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/gif-0.14.2.crate
+- gio-0.22.10 | 0.22.10 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/gio-0.22.10.crate
+- gio-sys-0.22.9 | 0.22.9 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/gio-sys-0.22.9.crate
+- gio-unix-0.22.8 | 0.22.8 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/gio-unix-0.22.8.crate
+- gio-unix-sys-0.22.9 | 0.22.9 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/gio-unix-sys-0.22.9.crate
+- gio-win32-0.22.8 | 0.22.8 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/gio-win32-0.22.8.crate
+- gio-win32-sys-0.22.9 | 0.22.9 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/gio-win32-sys-0.22.9.crate
+- glam-0.30.10 | 0.30.10 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/glam-0.30.10.crate
+- glam-0.31.1 | 0.31.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/glam-0.31.1.crate
+- glam-0.32.1 | 0.32.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/glam-0.32.1.crate
+- glam-0.33.12 | 0.33.12 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/glam-0.33.12.crate
+- glib-0.22.10 | 0.22.10 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/glib-0.22.10.crate
+- glib-macros-0.22.9 | 0.22.9 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/glib-macros-0.22.9.crate
+- glib-sys-0.22.9 | 0.22.9 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/glib-sys-0.22.9.crate
+- gobject-sys-0.22.9 | 0.22.9 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/gobject-sys-0.22.9.crate
+- half-2.7.1 | 2.7.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/half-2.7.1.crate
+- hashbrown-0.13.2 | 0.13.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/hashbrown-0.13.2.crate
+- hashbrown-0.17.1 | 0.17.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/hashbrown-0.17.1.crate
+- heck-0.5.0 | 0.5.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/heck-0.5.0.crate
+- hybrid-array-0.4.15 | 0.4.15 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/hybrid-array-0.4.15.crate
+- iana-time-zone-0.1.65 | 0.1.65 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/iana-time-zone-0.1.65.crate
+- iana-time-zone-haiku-0.1.2 | 0.1.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/iana-time-zone-haiku-0.1.2.crate
+- icu_collections-2.4.0 | 2.4.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/icu_collections-2.4.0.crate
+- icu_locale_core-2.4.0 | 2.4.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/icu_locale_core-2.4.0.crate
+- icu_normalizer-2.4.0 | 2.4.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/icu_normalizer-2.4.0.crate
+- icu_normalizer_data-2.4.0 | 2.4.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/icu_normalizer_data-2.4.0.crate
+- icu_properties-2.4.0 | 2.4.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/icu_properties-2.4.0.crate
+- icu_properties_data-2.4.0 | 2.4.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/icu_properties_data-2.4.0.crate
+- icu_provider-2.4.0 | 2.4.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/icu_provider-2.4.0.crate
+- idna-1.1.0 | 1.1.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/idna-1.1.0.crate
+- idna_adapter-1.2.2 | 1.2.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/idna_adapter-1.2.2.crate
+- image-0.25.10 | 0.25.10 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/image-0.25.10.crate
+- image-webp-0.2.4 | 0.2.4 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/image-webp-0.2.4.crate
+- indexmap-2.14.2 | 2.14.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/indexmap-2.14.2.crate
+- inout-0.2.5 | 0.2.5 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/inout-0.2.5.crate
+- is_terminal_polyfill-1.70.2 | 1.70.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/is_terminal_polyfill-1.70.2.crate
+- itertools-0.13.0 | 0.13.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/itertools-0.13.0.crate
+- itertools-0.15.0 | 0.15.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/itertools-0.15.0.crate
+- itoa-1.0.18 | 1.0.18 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/itoa-1.0.18.crate
+- jiff-0.2.38 | 0.2.38 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/jiff-0.2.38.crate
+- jiff-core-0.1.1 | 0.1.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/jiff-core-0.1.1.crate
+- jiff-static-0.2.38 | 0.2.38 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/jiff-static-0.2.38.crate
+- jiff-tzdb-0.1.9 | 0.1.9 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/jiff-tzdb-0.1.9.crate
+- jiff-tzdb-platform-0.1.3 | 0.1.3 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/jiff-tzdb-platform-0.1.3.crate
+- jobserver-0.1.35 | 0.1.35 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/jobserver-0.1.35.crate
+- js-sys-0.3.106 | 0.3.106 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/js-sys-0.3.106.crate
+- language-tags-0.3.2 | 0.3.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/language-tags-0.3.2.crate
+- lazy_static-1.5.1 | 1.5.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/lazy_static-1.5.1.crate
+- libc-0.2.191 | 0.2.191 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/libc-0.2.191.crate
+- libfuzzer-sys-0.4.13 | 0.4.13 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/libfuzzer-sys-0.4.13.crate
+- libloading-0.8.9 | 0.8.9 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/libloading-0.8.9.crate
+- linux-raw-sys-0.12.1 | 0.12.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/linux-raw-sys-0.12.1.crate
+- litemap-0.8.3 | 0.8.3 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/litemap-0.8.3.crate
+- locale_config-0.3.0 | 0.3.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/locale_config-0.3.0.crate
+- lock_api-0.4.14 | 0.4.14 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/lock_api-0.4.14.crate
+- log-0.4.34 | 0.4.34 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/log-0.4.34.crate
+- lopdf-0.44.0 | 0.44.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/lopdf-0.44.0.crate
+- malloc_buf-0.0.6 | 0.0.6 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/malloc_buf-0.0.6.crate
+- markup5ever-0.39.0 | 0.39.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/markup5ever-0.39.0.crate
+- matches-0.1.10 | 0.1.10 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/matches-0.1.10.crate
+- matrixmultiply-0.3.11 | 0.3.11 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/matrixmultiply-0.3.11.crate
+- md-5-0.11.0 | 0.11.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/md-5-0.11.0.crate
+- memchr-2.8.3 | 2.8.3 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/memchr-2.8.3.crate
+- miniz_oxide-0.8.9 | 0.8.9 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/miniz_oxide-0.8.9.crate
+- miniz_oxide-0.9.1 | 0.9.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/miniz_oxide-0.9.1.crate
+- moxcms-0.8.1 | 0.8.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/moxcms-0.8.1.crate
+- mp4parse-0.17.0 | 0.17.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/mp4parse-0.17.0.crate
+- multiversion_no_op-1.0.0 | 1.0.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/multiversion_no_op-1.0.0.crate
+- mutants-0.0.4 | 0.0.4 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/mutants-0.0.4.crate
+- nalgebra-0.35.0 | 0.35.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/nalgebra-0.35.0.crate
+- nalgebra-macros-0.3.0 | 0.3.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/nalgebra-macros-0.3.0.crate
+- new_debug_unreachable-1.0.6 | 1.0.6 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/new_debug_unreachable-1.0.6.crate
+- nom-8.0.0 | 8.0.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/nom-8.0.0.crate
+- normalize-line-endings-0.3.0 | 0.3.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/normalize-line-endings-0.3.0.crate
+- num-bigint-0.4.8 | 0.4.8 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/num-bigint-0.4.8.crate
+- num-complex-0.4.6 | 0.4.6 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/num-complex-0.4.6.crate
+- num-conv-0.2.2 | 0.2.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/num-conv-0.2.2.crate
+- num-derive-0.4.2 | 0.4.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/num-derive-0.4.2.crate
+- num-integer-0.1.47 | 0.1.47 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/num-integer-0.1.47.crate
+- num-rational-0.4.2 | 0.4.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/num-rational-0.4.2.crate
+- num-traits-0.2.19 | 0.2.19 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/num-traits-0.2.19.crate
+- objc-0.2.7 | 0.2.7 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/objc-0.2.7.crate
+- objc-foundation-0.1.1 | 0.1.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/objc-foundation-0.1.1.crate
+- objc_id-0.1.1 | 0.1.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/objc_id-0.1.1.crate
+- once_cell-1.21.4 | 1.21.4 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/once_cell-1.21.4.crate
+- once_cell_polyfill-1.70.2 | 1.70.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/once_cell_polyfill-1.70.2.crate
+- oorandom-11.1.5 | 11.1.5 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/oorandom-11.1.5.crate
+- page_size-0.6.0 | 0.6.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/page_size-0.6.0.crate
+- pango-0.22.9 | 0.22.9 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/pango-0.22.9.crate
+- pango-sys-0.22.9 | 0.22.9 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/pango-sys-0.22.9.crate
+- pangocairo-0.22.9 | 0.22.9 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/pangocairo-0.22.9.crate
+- pangocairo-sys-0.22.9 | 0.22.9 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/pangocairo-sys-0.22.9.crate
+- parking_lot-0.12.5 | 0.12.5 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/parking_lot-0.12.5.crate
+- parking_lot_core-0.9.12 | 0.9.12 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/parking_lot_core-0.9.12.crate
+- percent-encoding-2.3.2 | 2.3.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/percent-encoding-2.3.2.crate
+- phf-0.13.1 | 0.13.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/phf-0.13.1.crate
+- phf_codegen-0.13.1 | 0.13.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/phf_codegen-0.13.1.crate
+- phf_generator-0.13.1 | 0.13.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/phf_generator-0.13.1.crate
+- phf_macros-0.13.1 | 0.13.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/phf_macros-0.13.1.crate
+- phf_shared-0.13.1 | 0.13.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/phf_shared-0.13.1.crate
+- phf_shared-0.14.0 | 0.14.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/phf_shared-0.14.0.crate
+- pin-project-lite-0.2.17 | 0.2.17 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/pin-project-lite-0.2.17.crate
+- pkg-config-0.3.34 | 0.3.34 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/pkg-config-0.3.34.crate
+- plotters-0.3.7 | 0.3.7 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/plotters-0.3.7.crate
+- plotters-backend-0.3.7 | 0.3.7 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/plotters-backend-0.3.7.crate
+- plotters-svg-0.3.7 | 0.3.7 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/plotters-svg-0.3.7.crate
+- png-0.18.1 | 0.18.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/png-0.18.1.crate
+- portable-atomic-1.15.0 | 1.15.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/portable-atomic-1.15.0.crate
+- portable-atomic-util-0.2.8 | 0.2.8 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/portable-atomic-util-0.2.8.crate
+- potential_utf-0.1.6 | 0.1.6 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/potential_utf-0.1.6.crate
+- powerfmt-0.2.1 | 0.2.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/powerfmt-0.2.1.crate
+- precomputed-hash-0.1.1 | 0.1.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/precomputed-hash-0.1.1.crate
+- predicates-3.1.4 | 3.1.4 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/predicates-3.1.4.crate
+- predicates-core-1.0.10 | 1.0.10 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/predicates-core-1.0.10.crate
+- predicates-tree-1.0.13 | 1.0.13 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/predicates-tree-1.0.13.crate
+- pretty_assertions-1.4.1 | 1.4.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/pretty_assertions-1.4.1.crate
+- proc-macro-crate-3.5.0 | 3.5.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/proc-macro-crate-3.5.0.crate
+- proc-macro2-1.0.107 | 1.0.107 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/proc-macro2-1.0.107.crate
+- proptest-1.12.0 | 1.12.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/proptest-1.12.0.crate
+- pxfm-0.1.30 | 0.1.30 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/pxfm-0.1.30.crate
+- quick-error-1.2.3 | 1.2.3 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/quick-error-1.2.3.crate
+- quick-error-2.0.1 | 2.0.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/quick-error-2.0.1.crate
+- quote-1.0.47 | 1.0.47 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/quote-1.0.47.crate
+- r-efi-6.0.0 | 6.0.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/r-efi-6.0.0.crate
+- rand-0.10.3 | 0.10.3 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/rand-0.10.3.crate
+- rand_core-0.10.1 | 0.10.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/rand_core-0.10.1.crate
+- rand_xorshift-0.5.0 | 0.5.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/rand_xorshift-0.5.0.crate
+- rangemap-1.8.0 | 1.8.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/rangemap-1.8.0.crate
+- rawpointer-0.2.1 | 0.2.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/rawpointer-0.2.1.crate
+- rayon-1.12.0 | 1.12.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/rayon-1.12.0.crate
+- rayon-core-1.13.0 | 1.13.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/rayon-core-1.13.0.crate
+- rctree-0.6.0 | 0.6.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/rctree-0.6.0.crate
+- redox_syscall-0.5.18 | 0.5.18 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/redox_syscall-0.5.18.crate
+- regex-1.13.1 | 1.13.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/regex-1.13.1.crate
+- regex-automata-0.4.18 | 0.4.18 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/regex-automata-0.4.18.crate
+- regex-syntax-0.8.11 | 0.8.11 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/regex-syntax-0.8.11.crate
+- rgb-0.8.53 | 0.8.53 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/rgb-0.8.53.crate
+- rustc-hash-2.1.3 | 2.1.3 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/rustc-hash-2.1.3.crate
+- rustc_version-0.4.1 | 0.4.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/rustc_version-0.4.1.crate
+- rustix-1.1.5 | 1.1.5 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/rustix-1.1.5.crate
+- rustversion-1.0.23 | 1.0.23 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/rustversion-1.0.23.crate
+- rusty-fork-0.3.1 | 0.3.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/rusty-fork-0.3.1.crate
+- safe_arch-1.2.0 | 1.2.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/safe_arch-1.2.0.crate
+- same-file-1.0.6 | 1.0.6 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/same-file-1.0.6.crate
+- scopeguard-1.2.0 | 1.2.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/scopeguard-1.2.0.crate
+- selectors-0.40.0 | 0.40.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/selectors-0.40.0.crate
+- semver-1.0.28 | 1.0.28 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/semver-1.0.28.crate
+- serde-1.0.229 | 1.0.229 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/serde-1.0.229.crate
+- serde_core-1.0.229 | 1.0.229 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/serde_core-1.0.229.crate
+- serde_derive-1.0.229 | 1.0.229 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/serde_derive-1.0.229.crate
+- serde_json-1.0.154 | 1.0.154 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/serde_json-1.0.154.crate
+- serde_spanned-1.1.2 | 1.1.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/serde_spanned-1.1.2.crate
+- servo_arc-0.4.3 | 0.4.3 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/servo_arc-0.4.3.crate
+- sha2-0.11.1 | 0.11.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/sha2-0.11.1.crate
+- shell-words-1.1.1 | 1.1.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/shell-words-1.1.1.crate
+- shlex-2.0.1 | 2.0.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/shlex-2.0.1.crate
+- simba-0.10.2 | 0.10.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/simba-0.10.2.crate
+- simd-adler32-0.3.10 | 0.3.10 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/simd-adler32-0.3.10.crate
+- simdutf8-0.1.5 | 0.1.5 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/simdutf8-0.1.5.crate
+- siphasher-1.0.4 | 1.0.4 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/siphasher-1.0.4.crate
+- slab-0.4.12 | 0.4.12 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/slab-0.4.12.crate
+- smallvec-1.16.4 | 1.16.4 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/smallvec-1.16.4.crate
+- stable_deref_trait-1.2.1 | 1.2.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/stable_deref_trait-1.2.1.crate
+- static_assertions-1.1.0 | 1.1.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/static_assertions-1.1.0.crate
+- string_cache-0.10.0 | 0.10.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/string_cache-0.10.0.crate
+- string_cache-0.9.0 | 0.9.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/string_cache-0.9.0.crate
+- string_cache_codegen-0.6.1 | 0.6.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/string_cache_codegen-0.6.1.crate
+- stringprep-0.1.5 | 0.1.5 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/stringprep-0.1.5.crate
+- strsim-0.11.1 | 0.11.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/strsim-0.11.1.crate
+- syn-2.0.119 | 2.0.119 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/syn-2.0.119.crate
+- syn-3.0.9 | 3.0.9 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/syn-3.0.9.crate
+- synstructure-0.14.0 | 0.14.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/synstructure-0.14.0.crate
+- system-deps-7.0.8 | 7.0.8 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/system-deps-7.0.8.crate
+- system-deps-9.0.1 | 9.0.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/system-deps-9.0.1.crate
+- target-lexicon-0.13.5 | 0.13.5 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/target-lexicon-0.13.5.crate
+- tempfile-3.27.0 | 3.27.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/tempfile-3.27.0.crate
+- tendril-0.5.1 | 0.5.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/tendril-0.5.1.crate
+- termtree-0.5.1 | 0.5.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/termtree-0.5.1.crate
+- thiserror-2.0.21 | 2.0.21 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/thiserror-2.0.21.crate
+- thiserror-impl-2.0.21 | 2.0.21 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/thiserror-impl-2.0.21.crate
+- time-0.3.55 | 0.3.55 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/time-0.3.55.crate
+- time-core-0.1.9 | 0.1.9 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/time-core-0.1.9.crate
+- time-macros-0.2.32 | 0.2.32 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/time-macros-0.2.32.crate
+- tinystr-0.8.5 | 0.8.5 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/tinystr-0.8.5.crate
+- tinytemplate-1.2.1 | 1.2.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/tinytemplate-1.2.1.crate
+- tinyvec-1.13.3 | 1.13.3 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/tinyvec-1.13.3.crate
+- toml-1.1.8+spec-1.1.0 | 1.1.8+spec-1.1.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/toml-1.1.8+spec-1.1.0.crate
+- toml_datetime-1.1.2+spec-1.1.0 | 1.1.2+spec-1.1.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/toml_datetime-1.1.2+spec-1.1.0.crate
+- toml_edit-0.25.17+spec-1.1.0 | 0.25.17+spec-1.1.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/toml_edit-0.25.17+spec-1.1.0.crate
+- toml_parser-1.1.5+spec-1.1.0 | 1.1.5+spec-1.1.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/toml_parser-1.1.5+spec-1.1.0.crate
+- toml_writer-1.1.3+spec-1.1.0 | 1.1.3+spec-1.1.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/toml_writer-1.1.3+spec-1.1.0.crate
+- typenum-1.20.1 | 1.20.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/typenum-1.20.1.crate
+- unarray-0.1.4 | 0.1.4 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/unarray-0.1.4.crate
+- unicode-bidi-0.3.18 | 0.3.18 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/unicode-bidi-0.3.18.crate
+- unicode-ident-1.0.27 | 1.0.27 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/unicode-ident-1.0.27.crate
+- unicode-normalization-0.1.26 | 0.1.26 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/unicode-normalization-0.1.26.crate
+- unicode-properties-0.1.4 | 0.1.4 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/unicode-properties-0.1.4.crate
+- url-2.5.8 | 2.5.8 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/url-2.5.8.crate
+- utf8_iter-1.0.4 | 1.0.4 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/utf8_iter-1.0.4.crate
+- utf8parse-0.2.2 | 0.2.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/utf8parse-0.2.2.crate
+- version-compare-0.2.1 | 0.2.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/version-compare-0.2.1.crate
+- version_check-0.9.5 | 0.9.5 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/version_check-0.9.5.crate
+- wait-timeout-0.2.1 | 0.2.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/wait-timeout-0.2.1.crate
+- walkdir-2.5.0 | 2.5.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/walkdir-2.5.0.crate
+- wasm-bindgen-0.2.129 | 0.2.129 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/wasm-bindgen-0.2.129.crate
+- wasm-bindgen-macro-0.2.129 | 0.2.129 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/wasm-bindgen-macro-0.2.129.crate
+- wasm-bindgen-macro-support-0.2.129 | 0.2.129 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/wasm-bindgen-macro-support-0.2.129.crate
+- wasm-bindgen-shared-0.2.129 | 0.2.129 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/wasm-bindgen-shared-0.2.129.crate
+- web-sys-0.3.106 | 0.3.106 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/web-sys-0.3.106.crate
+- web_atoms-0.2.6 | 0.2.6 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/web_atoms-0.2.6.crate
+- weezl-0.1.12 | 0.1.12 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/weezl-0.1.12.crate
+- weezl-0.2.1 | 0.2.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/weezl-0.2.1.crate
+- wide-1.7.1 | 1.7.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/wide-1.7.1.crate
+- winapi-0.3.9 | 0.3.9 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/winapi-0.3.9.crate
+- winapi-i686-pc-windows-gnu-0.4.0 | 0.4.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/winapi-i686-pc-windows-gnu-0.4.0.crate
+- winapi-util-0.1.11 | 0.1.11 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/winapi-util-0.1.11.crate
+- winapi-x86_64-pc-windows-gnu-0.4.0 | 0.4.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/winapi-x86_64-pc-windows-gnu-0.4.0.crate
+- windows-core-0.62.2 | 0.62.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/windows-core-0.62.2.crate
+- windows-implement-0.60.2 | 0.60.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/windows-implement-0.60.2.crate
+- windows-interface-0.59.3 | 0.59.3 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/windows-interface-0.59.3.crate
+- windows-link-0.2.1 | 0.2.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/windows-link-0.2.1.crate
+- windows-result-0.4.1 | 0.4.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/windows-result-0.4.1.crate
+- windows-strings-0.5.1 | 0.5.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/windows-strings-0.5.1.crate
+- windows-sys-0.61.2 | 0.61.2 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/windows-sys-0.61.2.crate
+- winnow-1.0.4 | 1.0.4 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/winnow-1.0.4.crate
+- writeable-0.6.4 | 0.6.4 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/writeable-0.6.4.crate
+- xml5ever-0.39.0 | 0.39.0 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/xml5ever-0.39.0.crate
+- yansi-1.0.1 | 1.0.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/yansi-1.0.1.crate
+- yeslogic-fontconfig-sys-6.0.1 | 6.0.1 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/yeslogic-fontconfig-sys-6.0.1.crate
+- yoke-0.8.4 | 0.8.4 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/yoke-0.8.4.crate
+- yoke-derive-0.8.4 | 0.8.4 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/yoke-derive-0.8.4.crate
+- zerocopy-0.8.63 | 0.8.63 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/zerocopy-0.8.63.crate
+- zerocopy-derive-0.8.63 | 0.8.63 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/zerocopy-derive-0.8.63.crate
+- zerofrom-0.1.8 | 0.1.8 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/zerofrom-0.1.8.crate
+- zerofrom-derive-0.1.8 | 0.1.8 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/zerofrom-derive-0.1.8.crate
+- zerotrie-0.2.5 | 0.2.5 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/zerotrie-0.2.5.crate
+- zerovec-0.11.9 | 0.11.9 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/zerovec-0.11.9.crate
+- zerovec-derive-0.11.7 | 0.11.7 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/zerovec-derive-0.11.7.crate
+- zlib-rs-0.6.8 | 0.6.8 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/zlib-rs-0.6.8.crate
+- zmij-1.0.23 | 1.0.23 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/zmij-1.0.23.crate
+- zune-core-0.5.3 | 0.5.3 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/zune-core-0.5.3.crate
+- zune-jpeg-0.5.15 | 0.5.15 | license: see .crate (unverified) | [v3] transitive/cargo-librsvg/zune-jpeg-0.5.15.crate
+cargo-rav1e: 273 crates
+- addr2line-0.24.2 | 0.24.2 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/addr2line-0.24.2.crate
+- adler2-2.0.1 | 2.0.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/adler2-2.0.1.crate
+- aho-corasick-1.1.3 | 1.1.3 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/aho-corasick-1.1.3.crate
+- aligned-0.4.2 | 0.4.2 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/aligned-0.4.2.crate
+- aligned-vec-0.6.4 | 0.6.4 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/aligned-vec-0.6.4.crate
+- anes-0.1.6 | 0.1.6 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/anes-0.1.6.crate
+- anstream-0.6.19 | 0.6.19 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/anstream-0.6.19.crate
+- anstyle-1.0.11 | 1.0.11 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/anstyle-1.0.11.crate
+- anstyle-parse-0.2.7 | 0.2.7 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/anstyle-parse-0.2.7.crate
+- anstyle-query-1.1.3 | 1.1.3 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/anstyle-query-1.1.3.crate
+- anstyle-wincon-3.0.9 | 3.0.9 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/anstyle-wincon-3.0.9.crate
+- anyhow-1.0.98 | 1.0.98 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/anyhow-1.0.98.crate
+- aom-sys-0.3.3 | 0.3.3 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/aom-sys-0.3.3.crate
+- arbitrary-1.4.1 | 1.4.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/arbitrary-1.4.1.crate
+- arg_enum_proc_macro-0.3.4 | 0.3.4 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/arg_enum_proc_macro-0.3.4.crate
+- arrayvec-0.7.6 | 0.7.6 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/arrayvec-0.7.6.crate
+- as-slice-0.2.1 | 0.2.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/as-slice-0.2.1.crate
+- assert_cmd-2.0.17 | 2.0.17 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/assert_cmd-2.0.17.crate
+- autocfg-1.4.0 | 1.4.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/autocfg-1.4.0.crate
+- av-metrics-0.9.1 | 0.9.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/av-metrics-0.9.1.crate
+- av-scenechange-0.14.1 | 0.14.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/av-scenechange-0.14.1.crate
+- av1-grain-0.2.4 | 0.2.4 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/av1-grain-0.2.4.crate
+- backtrace-0.3.75 | 0.3.75 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/backtrace-0.3.75.crate
+- bindgen-0.69.5 | 0.69.5 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/bindgen-0.69.5.crate
+- bitflags-1.3.2 | 1.3.2 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/bitflags-1.3.2.crate
+- bitflags-2.9.1 | 2.9.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/bitflags-2.9.1.crate
+- bitstream-io-4.2.0 | 4.2.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/bitstream-io-4.2.0.crate
+- block-buffer-0.12.1 | 0.12.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/block-buffer-0.12.1.crate
+- bstr-1.12.0 | 1.12.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/bstr-1.12.0.crate
+- built-0.8.0 | 0.8.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/built-0.8.0.crate
+- bumpalo-3.18.1 | 3.18.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/bumpalo-3.18.1.crate
+- bytemuck-1.23.1 | 1.23.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/bytemuck-1.23.1.crate
+- byteorder-1.5.0 | 1.5.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/byteorder-1.5.0.crate
+- byteorder-lite-0.1.0 | 0.1.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/byteorder-lite-0.1.0.crate
+- cast-0.3.0 | 0.3.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/cast-0.3.0.crate
+- cc-1.2.26 | 1.2.26 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/cc-1.2.26.crate
+- cexpr-0.6.0 | 0.6.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/cexpr-0.6.0.crate
+- cfg-expr-0.15.8 | 0.15.8 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/cfg-expr-0.15.8.crate
+- cfg-if-1.0.1 | 1.0.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/cfg-if-1.0.1.crate
+- chacha20-0.10.2 | 0.10.2 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/chacha20-0.10.2.crate
+- ciborium-0.2.2 | 0.2.2 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/ciborium-0.2.2.crate
+- ciborium-io-0.2.2 | 0.2.2 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/ciborium-io-0.2.2.crate
+- ciborium-ll-0.2.2 | 0.2.2 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/ciborium-ll-0.2.2.crate
+- cipher-0.5.2 | 0.5.2 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/cipher-0.5.2.crate
+- clang-sys-1.8.1 | 1.8.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/clang-sys-1.8.1.crate
+- clap-4.5.40 | 4.5.40 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/clap-4.5.40.crate
+- clap_builder-4.5.40 | 4.5.40 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/clap_builder-4.5.40.crate
+- clap_complete-4.5.54 | 4.5.54 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/clap_complete-4.5.54.crate
+- clap_derive-4.5.40 | 4.5.40 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/clap_derive-4.5.40.crate
+- clap_lex-0.7.5 | 0.7.5 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/clap_lex-0.7.5.crate
+- colorchoice-1.0.4 | 1.0.4 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/colorchoice-1.0.4.crate
+- console-0.15.11 | 0.15.11 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/console-0.15.11.crate
+- core2-0.4.0 | 0.4.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/core2-0.4.0.crate
+- cpufeatures-0.3.1 | 0.3.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/cpufeatures-0.3.1.crate
+- crc32fast-1.4.2 | 1.4.2 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/crc32fast-1.4.2.crate
+- criterion-0.6.0 | 0.6.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/criterion-0.6.0.crate
+- criterion-plot-0.5.0 | 0.5.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/criterion-plot-0.5.0.crate
+- crossbeam-0.8.4 | 0.8.4 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/crossbeam-0.8.4.crate
+- crossbeam-channel-0.5.15 | 0.5.15 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/crossbeam-channel-0.5.15.crate
+- crossbeam-deque-0.8.6 | 0.8.6 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/crossbeam-deque-0.8.6.crate
+- crossbeam-epoch-0.9.18 | 0.9.18 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/crossbeam-epoch-0.9.18.crate
+- crossbeam-queue-0.3.12 | 0.3.12 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/crossbeam-queue-0.3.12.crate
+- crossbeam-utils-0.8.21 | 0.8.21 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/crossbeam-utils-0.8.21.crate
+- crunchy-0.2.3 | 0.2.3 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/crunchy-0.2.3.crate
+- crypto-common-0.2.2 | 0.2.2 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/crypto-common-0.2.2.crate
+- diff-0.1.13 | 0.1.13 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/diff-0.1.13.crate
+- difflib-0.4.0 | 0.4.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/difflib-0.4.0.crate
+- displaydoc-0.2.5 | 0.2.5 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/displaydoc-0.2.5.crate
+- doc-comment-0.3.3 | 0.3.3 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/doc-comment-0.3.3.crate
+- either-1.15.0 | 1.15.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/either-1.15.0.crate
+- encode_unicode-1.0.0 | 1.0.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/encode_unicode-1.0.0.crate
+- env_filter-2.0.0 | 2.0.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/env_filter-2.0.0.crate
+- env_logger-0.11.11 | 0.11.11 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/env_logger-0.11.11.crate
+- equator-0.4.2 | 0.4.2 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/equator-0.4.2.crate
+- equator-macro-0.4.2 | 0.4.2 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/equator-macro-0.4.2.crate
+- equivalent-1.0.2 | 1.0.2 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/equivalent-1.0.2.crate
+- errno-0.3.12 | 0.3.12 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/errno-0.3.12.crate
+- fdeflate-0.3.7 | 0.3.7 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/fdeflate-0.3.7.crate
+- fern-0.7.1 | 0.7.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/fern-0.7.1.crate
+- flate2-1.1.2 | 1.1.2 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/flate2-1.1.2.crate
+- form_urlencoded-1.2.1 | 1.2.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/form_urlencoded-1.2.1.crate
+- getrandom-0.3.3 | 0.3.3 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/getrandom-0.3.3.crate
+- getrandom-0.4.3 | 0.4.3 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/getrandom-0.4.3.crate
+- gimli-0.31.1 | 0.31.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/gimli-0.31.1.crate
+- git2-0.20.2 | 0.20.2 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/git2-0.20.2.crate
+- glob-0.3.2 | 0.3.2 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/glob-0.3.2.crate
+- half-2.6.0 | 2.6.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/half-2.6.0.crate
+- hashbrown-0.15.4 | 0.15.4 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/hashbrown-0.15.4.crate
+- heck-0.5.0 | 0.5.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/heck-0.5.0.crate
+- home-0.5.11 | 0.5.11 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/home-0.5.11.crate
+- hybrid-array-0.4.14 | 0.4.14 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/hybrid-array-0.4.14.crate
+- icu_collections-2.0.0 | 2.0.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/icu_collections-2.0.0.crate
+- icu_locale_core-2.0.0 | 2.0.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/icu_locale_core-2.0.0.crate
+- icu_normalizer-2.0.0 | 2.0.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/icu_normalizer-2.0.0.crate
+- icu_normalizer_data-2.0.0 | 2.0.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/icu_normalizer_data-2.0.0.crate
+- icu_properties-2.0.1 | 2.0.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/icu_properties-2.0.1.crate
+- icu_properties_data-2.0.1 | 2.0.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/icu_properties_data-2.0.1.crate
+- icu_provider-2.0.0 | 2.0.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/icu_provider-2.0.0.crate
+- idna-1.0.3 | 1.0.3 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/idna-1.0.3.crate
+- idna_adapter-1.2.1 | 1.2.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/idna_adapter-1.2.1.crate
+- image-0.25.6 | 0.25.6 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/image-0.25.6.crate
+- indexmap-2.9.0 | 2.9.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/indexmap-2.9.0.crate
+- inout-0.2.2 | 0.2.2 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/inout-0.2.2.crate
+- interpolate_name-0.2.4 | 0.2.4 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/interpolate_name-0.2.4.crate
+- is_terminal_polyfill-1.70.1 | 1.70.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/is_terminal_polyfill-1.70.1.crate
+- itertools-0.10.5 | 0.10.5 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/itertools-0.10.5.crate
+- itertools-0.12.1 | 0.12.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/itertools-0.12.1.crate
+- itertools-0.13.0 | 0.13.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/itertools-0.13.0.crate
+- itertools-0.14.0 | 0.14.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/itertools-0.14.0.crate
+- itoa-1.0.15 | 1.0.15 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/itoa-1.0.15.crate
+- jobserver-0.1.33 | 0.1.33 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/jobserver-0.1.33.crate
+- js-sys-0.3.77 | 0.3.77 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/js-sys-0.3.77.crate
+- lab-0.11.0 | 0.11.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/lab-0.11.0.crate
+- lazy_static-1.5.0 | 1.5.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/lazy_static-1.5.0.crate
+- lazycell-1.3.0 | 1.3.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/lazycell-1.3.0.crate
+- libc-0.2.172 | 0.2.172 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/libc-0.2.172.crate
+- libdav1d-sys-0.7.1+libdav1d.1.4.3 | 0.7.1+libdav1d.1.4.3 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/libdav1d-sys-0.7.1+libdav1d.1.4.3.crate
+- libfuzzer-sys-0.4.9 | 0.4.9 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/libfuzzer-sys-0.4.9.crate
+- libgit2-sys-0.18.1+1.9.0 | 0.18.1+1.9.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/libgit2-sys-0.18.1+1.9.0.crate
+- libloading-0.8.8 | 0.8.8 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/libloading-0.8.8.crate
+- libz-sys-1.1.22 | 1.1.22 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/libz-sys-1.1.22.crate
+- linux-raw-sys-0.4.15 | 0.4.15 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/linux-raw-sys-0.4.15.crate
+- linux-raw-sys-0.9.4 | 0.9.4 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/linux-raw-sys-0.9.4.crate
+- litemap-0.8.0 | 0.8.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/litemap-0.8.0.crate
+- log-0.4.34 | 0.4.34 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/log-0.4.34.crate
+- maybe-rayon-0.1.1 | 0.1.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/maybe-rayon-0.1.1.crate
+- memchr-2.7.5 | 2.7.5 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/memchr-2.7.5.crate
+- minimal-lexical-0.2.1 | 0.2.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/minimal-lexical-0.2.1.crate
+- miniz_oxide-0.8.9 | 0.8.9 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/miniz_oxide-0.8.9.crate
+- nasm-rs-0.3.0 | 0.3.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/nasm-rs-0.3.0.crate
+- new_debug_unreachable-1.0.6 | 1.0.6 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/new_debug_unreachable-1.0.6.crate
+- nom-7.1.3 | 7.1.3 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/nom-7.1.3.crate
+- nom-8.0.0 | 8.0.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/nom-8.0.0.crate
+- noop_proc_macro-0.3.0 | 0.3.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/noop_proc_macro-0.3.0.crate
+- nu-ansi-term-0.46.0 | 0.46.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/nu-ansi-term-0.46.0.crate
+- num-bigint-0.4.6 | 0.4.6 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/num-bigint-0.4.6.crate
+- num-derive-0.4.2 | 0.4.2 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/num-derive-0.4.2.crate
+- num-integer-0.1.46 | 0.1.46 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/num-integer-0.1.46.crate
+- num-rational-0.4.2 | 0.4.2 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/num-rational-0.4.2.crate
+- num-traits-0.2.19 | 0.2.19 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/num-traits-0.2.19.crate
+- object-0.36.7 | 0.36.7 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/object-0.36.7.crate
+- once_cell-1.21.3 | 1.21.3 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/once_cell-1.21.3.crate
+- once_cell_polyfill-1.70.1 | 1.70.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/once_cell_polyfill-1.70.1.crate
+- oorandom-11.1.5 | 11.1.5 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/oorandom-11.1.5.crate
+- overload-0.1.1 | 0.1.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/overload-0.1.1.crate
+- pastey-0.1.0 | 0.1.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/pastey-0.1.0.crate
+- percent-encoding-2.3.1 | 2.3.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/percent-encoding-2.3.1.crate
+- pin-project-lite-0.2.16 | 0.2.16 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/pin-project-lite-0.2.16.crate
+- pkg-config-0.3.32 | 0.3.32 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/pkg-config-0.3.32.crate
+- plotters-0.3.7 | 0.3.7 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/plotters-0.3.7.crate
+- plotters-backend-0.3.7 | 0.3.7 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/plotters-backend-0.3.7.crate
+- plotters-svg-0.3.7 | 0.3.7 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/plotters-svg-0.3.7.crate
+- png-0.17.16 | 0.17.16 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/png-0.17.16.crate
+- potential_utf-0.1.2 | 0.1.2 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/potential_utf-0.1.2.crate
+- predicates-3.1.3 | 3.1.3 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/predicates-3.1.3.crate
+- predicates-core-1.0.9 | 1.0.9 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/predicates-core-1.0.9.crate
+- predicates-tree-1.0.12 | 1.0.12 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/predicates-tree-1.0.12.crate
+- pretty_assertions-1.4.1 | 1.4.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/pretty_assertions-1.4.1.crate
+- prettyplease-0.2.33 | 0.2.33 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/prettyplease-0.2.33.crate
+- proc-macro2-1.0.95 | 1.0.95 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/proc-macro2-1.0.95.crate
+- profiling-1.0.16 | 1.0.16 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/profiling-1.0.16.crate
+- profiling-procmacros-1.0.16 | 1.0.16 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/profiling-procmacros-1.0.16.crate
+- quickcheck-1.1.0 | 1.1.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/quickcheck-1.1.0.crate
+- quote-1.0.40 | 1.0.40 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/quote-1.0.40.crate
+- r-efi-5.2.0 | 5.2.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/r-efi-5.2.0.crate
+- r-efi-6.0.0 | 6.0.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/r-efi-6.0.0.crate
+- rand-0.10.2 | 0.10.2 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/rand-0.10.2.crate
+- rand_core-0.10.1 | 0.10.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/rand_core-0.10.1.crate
+- rayon-1.10.0 | 1.10.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/rayon-1.10.0.crate
+- rayon-core-1.12.1 | 1.12.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/rayon-core-1.12.1.crate
+- regex-1.13.1 | 1.13.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/regex-1.13.1.crate
+- regex-automata-0.4.18 | 0.4.18 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/regex-automata-0.4.18.crate
+- regex-syntax-0.8.11 | 0.8.11 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/regex-syntax-0.8.11.crate
+- rustc-demangle-0.1.25 | 0.1.25 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/rustc-demangle-0.1.25.crate
+- rustc-hash-1.1.0 | 1.1.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/rustc-hash-1.1.0.crate
+- rustix-0.38.44 | 0.38.44 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/rustix-0.38.44.crate
+- rustix-1.0.7 | 1.0.7 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/rustix-1.0.7.crate
+- rustversion-1.0.21 | 1.0.21 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/rustversion-1.0.21.crate
+- ryu-1.0.20 | 1.0.20 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/ryu-1.0.20.crate
+- same-file-1.0.6 | 1.0.6 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/same-file-1.0.6.crate
+- scan_fmt-0.2.6 | 0.2.6 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/scan_fmt-0.2.6.crate
+- semver-1.0.26 | 1.0.26 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/semver-1.0.26.crate
+- serde-1.0.219 | 1.0.219 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/serde-1.0.219.crate
+- serde-big-array-0.5.1 | 0.5.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/serde-big-array-0.5.1.crate
+- serde_derive-1.0.219 | 1.0.219 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/serde_derive-1.0.219.crate
+- serde_json-1.0.140 | 1.0.140 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/serde_json-1.0.140.crate
+- serde_spanned-0.6.9 | 0.6.9 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/serde_spanned-0.6.9.crate
+- sharded-slab-0.1.7 | 0.1.7 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/sharded-slab-0.1.7.crate
+- shlex-1.3.0 | 1.3.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/shlex-1.3.0.crate
+- signal-hook-0.3.18 | 0.3.18 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/signal-hook-0.3.18.crate
+- signal-hook-registry-1.4.5 | 1.4.5 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/signal-hook-registry-1.4.5.crate
+- simd-adler32-0.3.7 | 0.3.7 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/simd-adler32-0.3.7.crate
+- simd_helpers-0.1.0 | 0.1.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/simd_helpers-0.1.0.crate
+- smallvec-1.15.1 | 1.15.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/smallvec-1.15.1.crate
+- stable_deref_trait-1.2.0 | 1.2.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/stable_deref_trait-1.2.0.crate
+- syn-2.0.102 | 2.0.102 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/syn-2.0.102.crate
+- synstructure-0.13.2 | 0.13.2 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/synstructure-0.13.2.crate
+- system-deps-6.2.2 | 6.2.2 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/system-deps-6.2.2.crate
+- target-lexicon-0.12.16 | 0.12.16 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/target-lexicon-0.12.16.crate
+- terminal_size-0.4.2 | 0.4.2 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/terminal_size-0.4.2.crate
+- termtree-0.5.1 | 0.5.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/termtree-0.5.1.crate
+- thiserror-1.0.69 | 1.0.69 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/thiserror-1.0.69.crate
+- thiserror-2.0.12 | 2.0.12 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/thiserror-2.0.12.crate
+- thiserror-impl-1.0.69 | 1.0.69 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/thiserror-impl-1.0.69.crate
+- thiserror-impl-2.0.12 | 2.0.12 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/thiserror-impl-2.0.12.crate
+- thread_local-1.1.8 | 1.1.8 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/thread_local-1.1.8.crate
+- tinystr-0.8.1 | 0.8.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/tinystr-0.8.1.crate
+- tinytemplate-1.2.1 | 1.2.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/tinytemplate-1.2.1.crate
+- toml-0.8.23 | 0.8.23 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/toml-0.8.23.crate
+- toml_datetime-0.6.11 | 0.6.11 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/toml_datetime-0.6.11.crate
+- toml_edit-0.22.27 | 0.22.27 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/toml_edit-0.22.27.crate
+- toml_write-0.1.2 | 0.1.2 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/toml_write-0.1.2.crate
+- tracing-0.1.41 | 0.1.41 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/tracing-0.1.41.crate
+- tracing-attributes-0.1.29 | 0.1.29 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/tracing-attributes-0.1.29.crate
+- tracing-chrome-0.7.2 | 0.7.2 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/tracing-chrome-0.7.2.crate
+- tracing-core-0.1.34 | 0.1.34 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/tracing-core-0.1.34.crate
+- tracing-log-0.2.0 | 0.2.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/tracing-log-0.2.0.crate
+- tracing-subscriber-0.3.19 | 0.3.19 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/tracing-subscriber-0.3.19.crate
+- typenum-1.20.1 | 1.20.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/typenum-1.20.1.crate
+- unicode-ident-1.0.18 | 1.0.18 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/unicode-ident-1.0.18.crate
+- unicode-width-0.2.1 | 0.2.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/unicode-width-0.2.1.crate
+- url-2.5.4 | 2.5.4 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/url-2.5.4.crate
+- utf8_iter-1.0.4 | 1.0.4 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/utf8_iter-1.0.4.crate
+- utf8parse-0.2.2 | 0.2.2 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/utf8parse-0.2.2.crate
+- v_frame-0.3.9 | 0.3.9 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/v_frame-0.3.9.crate
+- valuable-0.1.1 | 0.1.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/valuable-0.1.1.crate
+- vcpkg-0.2.15 | 0.2.15 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/vcpkg-0.2.15.crate
+- version-compare-0.2.0 | 0.2.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/version-compare-0.2.0.crate
+- wait-timeout-0.2.1 | 0.2.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/wait-timeout-0.2.1.crate
+- walkdir-2.5.0 | 2.5.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/walkdir-2.5.0.crate
+- wasi-0.14.2+wasi-0.2.4 | 0.14.2+wasi-0.2.4 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/wasi-0.14.2+wasi-0.2.4.crate
+- wasm-bindgen-0.2.100 | 0.2.100 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/wasm-bindgen-0.2.100.crate
+- wasm-bindgen-backend-0.2.100 | 0.2.100 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/wasm-bindgen-backend-0.2.100.crate
+- wasm-bindgen-macro-0.2.100 | 0.2.100 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/wasm-bindgen-macro-0.2.100.crate
+- wasm-bindgen-macro-support-0.2.100 | 0.2.100 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/wasm-bindgen-macro-support-0.2.100.crate
+- wasm-bindgen-shared-0.2.100 | 0.2.100 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/wasm-bindgen-shared-0.2.100.crate
+- web-sys-0.3.77 | 0.3.77 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/web-sys-0.3.77.crate
+- which-4.4.2 | 4.4.2 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/which-4.4.2.crate
+- winapi-0.3.9 | 0.3.9 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/winapi-0.3.9.crate
+- winapi-i686-pc-windows-gnu-0.4.0 | 0.4.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/winapi-i686-pc-windows-gnu-0.4.0.crate
+- winapi-util-0.1.9 | 0.1.9 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/winapi-util-0.1.9.crate
+- winapi-x86_64-pc-windows-gnu-0.4.0 | 0.4.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/winapi-x86_64-pc-windows-gnu-0.4.0.crate
+- windows-sys-0.59.0 | 0.59.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/windows-sys-0.59.0.crate
+- windows-targets-0.52.6 | 0.52.6 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/windows-targets-0.52.6.crate
+- windows-targets-0.53.0 | 0.53.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/windows-targets-0.53.0.crate
+- windows_aarch64_gnullvm-0.52.6 | 0.52.6 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/windows_aarch64_gnullvm-0.52.6.crate
+- windows_aarch64_gnullvm-0.53.0 | 0.53.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/windows_aarch64_gnullvm-0.53.0.crate
+- windows_aarch64_msvc-0.52.6 | 0.52.6 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/windows_aarch64_msvc-0.52.6.crate
+- windows_aarch64_msvc-0.53.0 | 0.53.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/windows_aarch64_msvc-0.53.0.crate
+- windows_i686_gnu-0.52.6 | 0.52.6 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/windows_i686_gnu-0.52.6.crate
+- windows_i686_gnu-0.53.0 | 0.53.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/windows_i686_gnu-0.53.0.crate
+- windows_i686_gnullvm-0.52.6 | 0.52.6 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/windows_i686_gnullvm-0.52.6.crate
+- windows_i686_gnullvm-0.53.0 | 0.53.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/windows_i686_gnullvm-0.53.0.crate
+- windows_i686_msvc-0.52.6 | 0.52.6 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/windows_i686_msvc-0.52.6.crate
+- windows_i686_msvc-0.53.0 | 0.53.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/windows_i686_msvc-0.53.0.crate
+- windows_x86_64_gnu-0.52.6 | 0.52.6 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/windows_x86_64_gnu-0.52.6.crate
+- windows_x86_64_gnu-0.53.0 | 0.53.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/windows_x86_64_gnu-0.53.0.crate
+- windows_x86_64_gnullvm-0.52.6 | 0.52.6 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/windows_x86_64_gnullvm-0.52.6.crate
+- windows_x86_64_gnullvm-0.53.0 | 0.53.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/windows_x86_64_gnullvm-0.53.0.crate
+- windows_x86_64_msvc-0.52.6 | 0.52.6 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/windows_x86_64_msvc-0.52.6.crate
+- windows_x86_64_msvc-0.53.0 | 0.53.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/windows_x86_64_msvc-0.53.0.crate
+- winnow-0.7.11 | 0.7.11 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/winnow-0.7.11.crate
+- wit-bindgen-rt-0.39.0 | 0.39.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/wit-bindgen-rt-0.39.0.crate
+- writeable-0.6.1 | 0.6.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/writeable-0.6.1.crate
+- y4m-0.8.0 | 0.8.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/y4m-0.8.0.crate
+- yansi-1.0.1 | 1.0.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/yansi-1.0.1.crate
+- yoke-0.8.0 | 0.8.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/yoke-0.8.0.crate
+- yoke-derive-0.8.0 | 0.8.0 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/yoke-derive-0.8.0.crate
+- zerofrom-0.1.6 | 0.1.6 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/zerofrom-0.1.6.crate
+- zerofrom-derive-0.1.6 | 0.1.6 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/zerofrom-derive-0.1.6.crate
+- zerotrie-0.2.2 | 0.2.2 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/zerotrie-0.2.2.crate
+- zerovec-0.11.2 | 0.11.2 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/zerovec-0.11.2.crate
+- zerovec-derive-0.11.1 | 0.11.1 | license: see .crate (unverified) | [v3] transitive/cargo-rav1e/zerovec-derive-0.11.1.crate
+
+7. Electron / Chromium
+-----------------------
+This product is built with Electron/Chromium. Their licenses are in the
+bundled LICENSE (Electron, MIT) and LICENSES.chromium.html files.
+[ GAP: Electron version and its bundled ffmpeg.dll / vulkan-1.dll /
+  vk_swiftshader.dll notices were not audited in v4 - candidate zip contains
+  them alongside resources/ffmpeg/. Confirm LICENSES.chromium.html covers
+  the exact Electron build before shipping. ]
+
+8. Gaps blocking release (summary)
+-----------------------------------
+See runtime-audit-v4.md for the full list. In short: 9 missing primary
+archives; no public no-fee source URL; per-library license texts not yet
+reproduced/verified (incl. all Cargo crates and (?) entries); ct-ng patch
+set, rustc version and rav1e cc version unpinned; GCC .sig unverified;
+libssp/symbol-level runtime audit not done; Electron-side audit not done.
+
